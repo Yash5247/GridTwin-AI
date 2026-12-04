@@ -25,12 +25,11 @@ export function Slider({
       step={step}
       value={[value]}
       onValueChange={([next]) => onValueChange(next)}
-      aria-label={label}
     >
       <SliderPrimitive.Track className="relative h-1.5 grow rounded-full bg-white/10">
         <SliderPrimitive.Range className="absolute h-full rounded-full bg-cyan" />
       </SliderPrimitive.Track>
-      <SliderPrimitive.Thumb className="block h-4 w-4 rounded-full border border-cyan bg-ink shadow" />
+      <SliderPrimitive.Thumb aria-label={label} className="block h-4 w-4 rounded-full border border-cyan bg-ink shadow" />
     </SliderPrimitive.Root>
   );
 }
