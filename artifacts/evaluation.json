@@ -1,0 +1,1225 @@
+{
+  "disclaimer": "Synthetic research model. Not a validated representation of an actual electrical grid or transformer fleet.",
+  "seed": 42,
+  "dataset": {
+    "rows": 16800,
+    "transformers": 10,
+    "hoursPerTransformer": 1680,
+    "failureHourRate": 0.013571428571428571,
+    "maintenanceHourRate": 0.001130952380952381,
+    "overloadHourRate": 0.004107142857142857
+  },
+  "prediction": {
+    "features": [
+      "load_pct",
+      "ambient_temp_c",
+      "winding_temp_c",
+      "oil_temp_c",
+      "cooling_efficiency",
+      "oil_moisture_ppm",
+      "insulation_health",
+      "voltage_fluctuation_pct",
+      "equipment_age_years",
+      "grid_stress",
+      "maintenance_event",
+      "overload_event",
+      "cooling_degradation"
+    ],
+    "rows": {
+      "train": 11520,
+      "validation": 1440,
+      "test": 3120,
+      "trainPositiveRate": 0.1947048611111111,
+      "testPositiveRate": 0.3006410256410256
+    },
+    "models": [
+      {
+        "precision": 0.6662606577344702,
+        "recall": 0.5831556503198294,
+        "f1": 0.6219442865264355,
+        "rocAuc": 0.7768537501050463,
+        "prAuc": 0.6735716592471843,
+        "brier": 0.19356518423053629,
+        "confusion": {
+          "tn": 1908,
+          "fp": 274,
+          "fn": 391,
+          "tp": 547
+        },
+        "positiveRate": 0.3006410256410256,
+        "accuracy": 0.7868589743589743,
+        "name": "logistic_regression",
+        "threshold": 0.7,
+        "validationF1": 0.7248520710059172
+      },
+      {
+        "precision": 0.463768115942029,
+        "recall": 0.6481876332622601,
+        "f1": 0.5406847487772344,
+        "rocAuc": 0.6815063741134578,
+        "prAuc": 0.49097876649621053,
+        "brier": 0.190549795633232,
+        "confusion": {
+          "tn": 1479,
+          "fp": 703,
+          "fn": 330,
+          "tp": 608
+        },
+        "positiveRate": 0.3006410256410256,
+        "accuracy": 0.6689102564102564,
+        "name": "random_forest",
+        "threshold": 0.32499999999999996,
+        "validationF1": 0.5522088353413654
+      },
+      {
+        "precision": 0.40344622697563876,
+        "recall": 0.7238805970149254,
+        "f1": 0.5181228538725677,
+        "rocAuc": 0.6455477946134198,
+        "prAuc": 0.44649166653573624,
+        "brier": 0.23501580953598022,
+        "confusion": {
+          "tn": 1178,
+          "fp": 1004,
+          "fn": 259,
+          "tp": 679
+        },
+        "positiveRate": 0.3006410256410256,
+        "accuracy": 0.5951923076923077,
+        "name": "xgboost",
+        "threshold": 0.075,
+        "validationF1": 0.4854802680565897
+      }
+    ],
+    "bestByPrAuc": "logistic_regression",
+    "deployedModel": "logistic_regression",
+    "deployed": {
+      "name": "logistic_regression",
+      "reason": "Standardized logistic regression is the deployed scorer because its coefficients are inspectable in the browser. The lab still reports every trained model. Selection for the research comparison uses PR-AUC, not accuracy.",
+      "features": [
+        "load_pct",
+        "ambient_temp_c",
+        "winding_temp_c",
+        "oil_temp_c",
+        "cooling_efficiency",
+        "oil_moisture_ppm",
+        "insulation_health",
+        "voltage_fluctuation_pct",
+        "equipment_age_years",
+        "grid_stress",
+        "maintenance_event",
+        "overload_event",
+        "cooling_degradation"
+      ],
+      "mean": [
+        61.142889738300084,
+        24.443221313104065,
+        69.3901278617487,
+        55.33478411650938,
+        0.8306050894621027,
+        22.00482611923539,
+        78.71355934799062,
+        1.1991560861277126,
+        16.38,
+        0.01725220975800148,
+        0.0010416666666666667,
+        0.004340277777777778,
+        0.0
+      ],
+      "std": [
+        12.950334786817074,
+        10.636294206452902,
+        12.969321121753113,
+        10.331846767103082,
+        0.12213928125809764,
+        7.597713175689763,
+        19.265255754086446,
+        1.2421891107715992,
+        8.188870495984167,
+        0.6573199973961033,
+        0.032258047015004204,
+        0.06573765866373327,
+        1.0
+      ],
+      "coef": [
+        0.11109503415766894,
+        -0.2245923662603497,
+        0.44104032162631757,
+        -0.03161607563798011,
+        -0.3819838397196264,
+        0.15936387649066286,
+        -1.2702080476373696,
+        -0.16104209634178954,
+        -0.8668013031578261,
+        0.08295402438035267,
+        0.012317768728102871,
+        -0.004408877286496184,
+        0.0
+      ],
+      "intercept": -0.4656412561332727,
+      "threshold": 0.7
+    },
+    "importance": [
+      {
+        "feature": "insulation_health",
+        "importance": 0.3818836962076982,
+        "std": 0.011532884741926132,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "winding_temp_c",
+        "importance": 0.06096671599437692,
+        "std": 0.009189304711244397,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "cooling_efficiency",
+        "importance": 0.033729823129669656,
+        "std": 0.010168657078455415,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "equipment_age_years",
+        "importance": 0.025197484767049888,
+        "std": 0.011979998379994451,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "ambient_temp_c",
+        "importance": 0.02003897841298538,
+        "std": 0.005303336075340718,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "load_pct",
+        "importance": 0.012245026409659271,
+        "std": 0.0024725190907876906,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "voltage_fluctuation_pct",
+        "importance": 0.009967217812372337,
+        "std": 0.001569079565686671,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "grid_stress",
+        "importance": 0.004736798833738537,
+        "std": 0.0022096467944864697,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "oil_moisture_ppm",
+        "importance": 0.0036632704655828463,
+        "std": 0.0021067110568915755,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "maintenance_event",
+        "importance": -0.0003446625633196365,
+        "std": 0.0002743456689720723,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "overload_event",
+        "importance": -0.0001562298064610168,
+        "std": 4.59677247251167e-05,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "oil_temp_c",
+        "importance": -5.1717128517037025e-05,
+        "std": 0.0007761849936015007,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      },
+      {
+        "feature": "cooling_degradation",
+        "importance": 0.0,
+        "std": 0.0,
+        "note": "Permutation importance on the test set. This is associative, not a causal effect."
+      }
+    ],
+    "calibration": [
+      {
+        "predicted": 0.25990774768458164,
+        "empirical": 0.15128205128205127
+      },
+      {
+        "predicted": 0.31429950421895175,
+        "empirical": 0.07692307692307693
+      },
+      {
+        "predicted": 0.3459203261997368,
+        "empirical": 0.2128205128205128
+      },
+      {
+        "predicted": 0.37921839644271077,
+        "empirical": 0.14358974358974358
+      },
+      {
+        "predicted": 0.4344705086017757,
+        "empirical": 0.10256410256410256
+      },
+      {
+        "predicted": 0.5761136056163466,
+        "empirical": 0.3717948717948718
+      },
+      {
+        "predicted": 0.7595940802745195,
+        "empirical": 0.5615384615384615
+      },
+      {
+        "predicted": 0.852141423588542,
+        "empirical": 0.7846153846153846
+      }
+    ],
+    "scoreParity": [
+      {
+        "x": [
+          40.096327870242725,
+          5.903116903366694,
+          49.021465149301385,
+          36.63831807592237,
+          0.9028254819425136,
+          22.86969150916162,
+          92.18549051526084,
+          -0.3574079149794456,
+          7.4,
+          -0.7967928517486751,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p": 0.28158402215825235
+      },
+      {
+        "x": [
+          48.07976632430685,
+          7.834800578489931,
+          50.997209481699684,
+          37.34543111017961,
+          0.9027983971780553,
+          22.890625320076843,
+          92.17950028373878,
+          0.6683268844996878,
+          7.4,
+          -0.09822286781020884,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p": 0.2915645015788828
+      },
+      {
+        "x": [
+          52.31442443579349,
+          12.512572050485026,
+          53.29952173257762,
+          39.267951065395636,
+          0.90277131322614,
+          22.84686899038695,
+          92.17354724509694,
+          0.8012526988767045,
+          7.4,
+          -0.15228399702228612,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p": 0.28857180957879525
+      },
+      {
+        "x": [
+          55.00414150028084,
+          14.57126011064378,
+          55.188508292382146,
+          40.11727921153706,
+          0.9027442300867432,
+          22.84139734014177,
+          92.16759885735782,
+          1.2704940126142532,
+          7.4,
+          -0.0027285570273033882,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p": 0.28849869927606453
+      },
+      {
+        "x": [
+          60.60746650473535,
+          19.496875387353512,
+          57.77716051297772,
+          41.31589834764825,
+          0.9027171477598406,
+          22.788227648445705,
+          92.16169566385663,
+          2.2521821302143645,
+          7.4,
+          0.497120959194639,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "p": 0.2810836219721269
+      }
+    ],
+    "xgboostNote": null,
+    "classImbalance": "class_weight balanced, balanced_subsample, or scale_pos_weight. Thresholds maximize validation F1 and are frozen before test scoring."
+  },
+  "discovery": {
+    "selectedMethod": "lagged-pc",
+    "selectionRule": "Select the method with higher mean pairwise Jaccard stability of cross-variable skeletons across transformers. Ground-truth F1 is reported after selection and is not an input to the selection rule.",
+    "stability": {
+      "lagged-pc": 0.6792321567321568,
+      "notears-linear": 0.6598695132028465
+    },
+    "assumptions": [
+      "Within-transformer series are demeaned before discovery.",
+      "Lagged edges are oriented by time. Contemporaneous edges stay unoriented unless a declared sink forces the direction into failure probability.",
+      "Conditioning sets are limited to three predictors. This is an approximation of PC, not a complete search of every subset.",
+      "Thresholds were frozen in scm_spec.json before the ground-truth score was computed."
+    ],
+    "excludedFromDiscovery": [
+      "equipment_age_years"
+    ],
+    "exclusionReason": "Age is constant within a transformer. It is taken from the asset registry and is not identifiable from within-unit SCADA variation after demeaning.",
+    "methods": {
+      "lagged-pc": {
+        "skeleton": {
+          "precision": 1.0,
+          "recall": 0.36,
+          "f1": 0.5294117647058824,
+          "structuralHammingDistance": 16,
+          "truePositives": 9,
+          "falsePositives": 0,
+          "falseNegatives": 16
+        },
+        "edgeCount": 26,
+        "error": null
+      },
+      "notears-linear": {
+        "skeleton": {
+          "precision": 1.0,
+          "recall": 0.24,
+          "f1": 0.3870967741935484,
+          "structuralHammingDistance": 19,
+          "truePositives": 6,
+          "falsePositives": 0,
+          "falseNegatives": 19
+        },
+        "edgeCount": 6,
+        "error": null
+      }
+    },
+    "edges": [
+      {
+        "source": "grid_stress",
+        "target": "grid_stress",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.21206163942556763,
+        "p": 3.7061537196303865e-171,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.9301013925614061,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true,
+        "partialR": 0.7528240852061467,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.5487208505971,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "grid_stress",
+        "target": "load_pct",
+        "lag": 0,
+        "directed": false,
+        "partialR": 0.3943191992396882,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false,
+        "partialR": 0.9440107138487811,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false,
+        "partialR": 0.45386166325481747,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "cooling_efficiency",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.7084911406399835,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "oil_moisture_ppm",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.6007876425883164,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "oil_moisture_ppm",
+        "lag": 0,
+        "directed": false,
+        "partialR": -0.14861009954889529,
+        "p": 9.03127478738937e-84,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true,
+        "partialR": -0.14497092400461906,
+        "p": 9.403654174743869e-80,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "oil_moisture_ppm",
+        "lag": 2,
+        "directed": true,
+        "partialR": -0.14146601823261795,
+        "p": 5.598529499568628e-76,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "winding_temp_c",
+        "target": "winding_temp_c",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.43133588912471466,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "winding_temp_c",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.23006473716303866,
+        "p": 3.4272149747341596e-202,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "load_pct",
+        "target": "winding_temp_c",
+        "lag": 0,
+        "directed": false,
+        "partialR": 0.43161341835934436,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "winding_temp_c",
+        "lag": 0,
+        "directed": false,
+        "partialR": 0.3345088154768132,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "winding_temp_c",
+        "lag": 2,
+        "directed": true,
+        "partialR": -0.25650272620923126,
+        "p": 4.4630535258991877e-253,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "winding_temp_c",
+        "target": "oil_temp_c",
+        "lag": 2,
+        "directed": true,
+        "partialR": 0.21892648283736277,
+        "p": 1.1539351627951048e-182,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.5545768930023064,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 2,
+        "directed": true,
+        "partialR": -0.1972264787764649,
+        "p": 1.0392583609691943e-147,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "oil_temp_c",
+        "lag": 2,
+        "directed": true,
+        "partialR": 0.18165719614094364,
+        "p": 4.042565567974752e-125,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "oil_temp_c",
+        "lag": 0,
+        "directed": false,
+        "partialR": -0.15523059011701035,
+        "p": 2.441376459734728e-91,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.5681554359569768,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true,
+        "partialR": 0.4718226695949801,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true,
+        "partialR": 0.6439568181692097,
+        "p": 0.0,
+        "method": "lagged-pc"
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true,
+        "partialR": -0.2106989892410341,
+        "p": 6.336884947250306e-169,
+        "method": "lagged-pc"
+      }
+    ]
+  },
+  "effects": [
+    {
+      "id": "maintenance",
+      "label": "Maintenance this hour",
+      "assumption": "Maintenance is assigned from the previous hour's insulation, moisture, and age. Those pre-treatment variables block confounding by indication. Current insulation is a mediator and is not conditioned on.",
+      "confounders": [
+        "insulation_lag",
+        "moisture_lag",
+        "winding_lag",
+        "equipment_age_years"
+      ],
+      "unadjustedRiskDifference": 0.2998394863563403,
+      "adjusted": {
+        "estimate": -0.11867874527734046,
+        "ciLow": -0.1520091152585119,
+        "ciHigh": 0.7344161673727114,
+        "bootstraps": 47
+      },
+      "sensitivity": [
+        {
+          "dropped": "insulation_lag",
+          "estimate": -0.030065670828563873
+        },
+        {
+          "dropped": "moisture_lag",
+          "estimate": -0.12252893360439887
+        },
+        {
+          "dropped": "winding_lag",
+          "estimate": -0.11111331360821564
+        },
+        {
+          "dropped": "equipment_age_years",
+          "estimate": -0.12090944245128829
+        }
+      ],
+      "oracle": {
+        "estimate": -0.0170085477918814,
+        "mcSe": 0.0034313762260659054,
+        "draws": 40
+      },
+      "oracleEstimand": "maintenance",
+      "absoluteError": 0.10167019748545905,
+      "verdict": "confounded-association"
+    },
+    {
+      "id": "high_voltage",
+      "label": "High voltage fluctuation",
+      "assumption": "Grid stress and load are the backdoor parents of voltage fluctuation. Voltage has no structural path to failure, so the adjusted effect should be near zero if those parents are observed.",
+      "confounders": [
+        "grid_stress",
+        "load_pct"
+      ],
+      "unadjustedRiskDifference": 0.07958990406390248,
+      "adjusted": {
+        "estimate": 0.023202247529561792,
+        "ciLow": -0.014618829658940872,
+        "ciHigh": 0.07917778792888455,
+        "bootstraps": 50
+      },
+      "sensitivity": [
+        {
+          "dropped": "grid_stress",
+          "estimate": -0.05516085699201373
+        },
+        {
+          "dropped": "load_pct",
+          "estimate": 0.10754618462657778
+        }
+      ],
+      "oracle": {
+        "estimate": 0.0,
+        "mcSe": 0.0,
+        "draws": 40
+      },
+      "oracleEstimand": "voltage",
+      "absoluteError": 0.023202247529561792,
+      "verdict": "correlated-not-causal"
+    },
+    {
+      "id": "high_load",
+      "label": "Load at or above 85%",
+      "assumption": "Age affects both load and failure. Grid stress and ambient conditions are pre-treatment drivers of the operating point. Mediators such as winding temperature are not conditioned on.",
+      "confounders": [
+        "grid_stress",
+        "equipment_age_years",
+        "ambient_temp_c"
+      ],
+      "unadjustedRiskDifference": 0.5099487488694603,
+      "adjusted": {
+        "estimate": 0.14027040863388357,
+        "ciLow": -0.05851778973024857,
+        "ciHigh": 0.3166960280867458,
+        "bootstraps": 50
+      },
+      "sensitivity": [
+        {
+          "dropped": "grid_stress",
+          "estimate": 0.15359274026061853
+        },
+        {
+          "dropped": "equipment_age_years",
+          "estimate": 0.5307520263848488
+        },
+        {
+          "dropped": "ambient_temp_c",
+          "estimate": 0.12384194451265901
+        }
+      ],
+      "oracle": {
+        "estimate": 0.18655642833265737,
+        "mcSe": 0.02639430809531312,
+        "draws": 40
+      },
+      "oracleEstimand": "load",
+      "absoluteError": 0.0462860196987738,
+      "verdict": "insufficient-evidence"
+    },
+    {
+      "id": "low_cooling",
+      "label": "Cooling efficiency at or below 0.75",
+      "assumption": "Previous cooling and previous overload determine current cooling. Conditioning on them estimates the remaining association; it is not a one-shot repair effect.",
+      "confounders": [
+        "cooling_lag",
+        "overload_lag",
+        "equipment_age_years"
+      ],
+      "unadjustedRiskDifference": 0.6760333442170706,
+      "adjusted": {
+        "estimate": 0.2745704394306304,
+        "ciLow": 0.047074535963845775,
+        "ciHigh": 0.34476402591494215,
+        "bootstraps": 47
+      },
+      "sensitivity": [
+        {
+          "dropped": "cooling_lag",
+          "estimate": 0.4189098412308321
+        },
+        {
+          "dropped": "overload_lag",
+          "estimate": 0.275012364035112
+        },
+        {
+          "dropped": "equipment_age_years",
+          "estimate": 0.25367827264922366
+        }
+      ],
+      "oracle": {
+        "estimate": 0.007875493672543522,
+        "mcSe": 0.003713529900837229,
+        "draws": 40
+      },
+      "oracleEstimand": "cooling",
+      "absoluteError": 0.2666949457580869,
+      "verdict": "mixed-evidence"
+    }
+  ],
+  "counterfactual": {
+    "meanAbsoluteDeviation": 0.0058025299276438635,
+    "description": "Absolute deviation of one shared-noise unit counterfactual from a 30-draw interventional mean, for a sustained 15% load reduction over 24 hours."
+  },
+  "uncertaintyCoverage": {
+    "nominal": 0.8,
+    "empirical": 0.8125,
+    "heldOutDraws": 400,
+    "interval": "p10-p90 of horizon failure probability"
+  },
+  "simulationLatencyMs": 0.09553624995533028,
+  "optimization": {
+    "targetRule": "80 percent of that transformer's baseline horizon risk, with a floor of 0.02",
+    "budgetUsd": 8000.0,
+    "horizonHours": 24,
+    "draws": 8,
+    "units": [
+      {
+        "id": "TX-01",
+        "name": "Harbor West",
+        "baseline": 0.0849570463566633,
+        "predictionOnlyRisk": 0.0849570463566633,
+        "heuristicRisk": 0.08493569124773231,
+        "heuristicReduction": 2.1355108930989908e-05,
+        "target": 0.06796563708533064,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.07453853979507798,
+          "p10": 0.0742305176995524,
+          "p90": 0.07494929465413872,
+          "riskReduction": 0.010418506561585328
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.07453853979507798,
+          "p10": 0.0742305176995524,
+          "p90": 0.07494929465413872,
+          "riskReduction": 0.010418506561585328
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-02",
+        "name": "Kiln Street",
+        "baseline": 0.1426543064204711,
+        "predictionOnlyRisk": 0.1426543064204711,
+        "heuristicRisk": 0.14246004074253024,
+        "heuristicReduction": 0.00019426567794086913,
+        "target": 0.1141234451363769,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.12553948684909516,
+          "p10": 0.1250535471063312,
+          "p90": 0.12627428848326283,
+          "riskReduction": 0.01711481957137595
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.12553948684909516,
+          "p10": 0.1250535471063312,
+          "p90": 0.12627428848326283,
+          "riskReduction": 0.01711481957137595
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-03",
+        "name": "Redwood Tap",
+        "baseline": 0.09321794083619664,
+        "predictionOnlyRisk": 0.09321794083619664,
+        "heuristicRisk": 0.09319885739153932,
+        "heuristicReduction": 1.908344465731404e-05,
+        "target": 0.07457435266895732,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08183900124469629,
+          "p10": 0.08116923151940486,
+          "p90": 0.08255735150292144,
+          "riskReduction": 0.011378939591500353
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08183900124469629,
+          "p10": 0.08116923151940486,
+          "p90": 0.08255735150292144,
+          "riskReduction": 0.011378939591500353
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-04",
+        "name": "Meridian",
+        "baseline": 0.22710661208587407,
+        "predictionOnlyRisk": 0.22710661208587407,
+        "heuristicRisk": 0.22623707370717977,
+        "heuristicReduction": 0.0008695383786943012,
+        "target": 0.18168528966869926,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.20063794927166473,
+          "p10": 0.19954202303992513,
+          "p90": 0.20156486146602887,
+          "riskReduction": 0.026468662814209343
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.20063794927166473,
+          "p10": 0.19954202303992513,
+          "p90": 0.20156486146602887,
+          "riskReduction": 0.026468662814209343
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-05",
+        "name": "Eastford",
+        "baseline": 0.09422714558003781,
+        "predictionOnlyRisk": 0.09422714558003781,
+        "heuristicRisk": 0.09420404778837835,
+        "heuristicReduction": 2.309779165945991e-05,
+        "target": 0.07538171646403025,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08272685326454943,
+          "p10": 0.08126753321647373,
+          "p90": 0.0837803419935142,
+          "riskReduction": 0.01150029231548838
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08272685326454943,
+          "p10": 0.08126753321647373,
+          "p90": 0.0837803419935142,
+          "riskReduction": 0.01150029231548838
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-06",
+        "name": "Quarry Ridge",
+        "baseline": 0.37515162294202503,
+        "predictionOnlyRisk": 0.37515162294202503,
+        "heuristicRisk": 0.35610105263323527,
+        "heuristicReduction": 0.01905057030878976,
+        "target": 0.30012129835362006,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 0.9,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6760.0,
+          "meanRisk": 0.31690040173548817,
+          "p10": 0.3153195548760054,
+          "p90": 0.31871171166897566,
+          "riskReduction": 0.05825122120653686
+        },
+        "closest": {
+          "load_scale": 0.9,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6760.0,
+          "meanRisk": 0.31690040173548817,
+          "p10": 0.3153195548760054,
+          "p90": 0.31871171166897566,
+          "riskReduction": 0.05825122120653686
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-07",
+        "name": "Northbank",
+        "baseline": 0.6668800455170042,
+        "predictionOnlyRisk": 0.6668800455170042,
+        "heuristicRisk": 0.5938871425634143,
+        "heuristicReduction": 0.07299290295358984,
+        "target": 0.5335040364136033,
+        "optimizer": {
+          "load_scale": 0.95,
+          "cooling_delta": 0.0,
+          "maintenance": true,
+          "cost": 2830.0,
+          "meanRisk": 0.533186605862976,
+          "p10": 0.5099010999125585,
+          "p90": 0.5556499215430604,
+          "riskReduction": 0.13369343965402825
+        },
+        "bestInBudget": {
+          "load_scale": 0.8,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 7220.0,
+          "meanRisk": 0.4977573965879707,
+          "p10": 0.49624653904729477,
+          "p90": 0.4993264860142688,
+          "riskReduction": 0.1691226489290335
+        },
+        "closest": {
+          "load_scale": 0.8,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 7220.0,
+          "meanRisk": 0.4977573965879707,
+          "p10": 0.49624653904729477,
+          "p90": 0.4993264860142688,
+          "riskReduction": 0.1691226489290335
+        },
+        "optimizerFeasible": true
+      },
+      {
+        "id": "TX-08",
+        "name": "Sable Point",
+        "baseline": 0.1933670909983284,
+        "predictionOnlyRisk": 0.1933670909983284,
+        "heuristicRisk": 0.19332164144275826,
+        "heuristicReduction": 4.54495555701484e-05,
+        "target": 0.15469367279866275,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.17101044233394636,
+          "p10": 0.170150792709349,
+          "p90": 0.17216607611387735,
+          "riskReduction": 0.022356648664382056
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.17101044233394636,
+          "p10": 0.170150792709349,
+          "p90": 0.17216607611387735,
+          "riskReduction": 0.022356648664382056
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-09",
+        "name": "Ivy Junction",
+        "baseline": 0.46085731432534527,
+        "predictionOnlyRisk": 0.46085731432534527,
+        "heuristicRisk": 0.45883279682383704,
+        "heuristicReduction": 0.0020245175015082273,
+        "target": 0.3686858514602762,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.42048840483202254,
+          "p10": 0.41374202908368585,
+          "p90": 0.42643611703433076,
+          "riskReduction": 0.040368909493322724
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.42048840483202254,
+          "p10": 0.41374202908368585,
+          "p90": 0.42643611703433076,
+          "riskReduction": 0.040368909493322724
+        },
+        "optimizerFeasible": false
+      },
+      {
+        "id": "TX-10",
+        "name": "Lowland",
+        "baseline": 0.09633743543537503,
+        "predictionOnlyRisk": 0.09633743543537503,
+        "heuristicRisk": 0.09631647514001347,
+        "heuristicReduction": 2.096029536155508e-05,
+        "target": 0.07706994834830003,
+        "optimizer": null,
+        "bestInBudget": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08459528995476331,
+          "p10": 0.08437923393326667,
+          "p90": 0.08482315217452621,
+          "riskReduction": 0.011742145480611713
+        },
+        "closest": {
+          "load_scale": 1.0,
+          "cooling_delta": 0.05,
+          "maintenance": true,
+          "cost": 6300.0,
+          "meanRisk": 0.08459528995476331,
+          "p10": 0.08437923393326667,
+          "p90": 0.08482315217452621,
+          "riskReduction": 0.011742145480611713
+        },
+        "optimizerFeasible": false
+      }
+    ],
+    "constraintViolations": 0,
+    "constraintSatisfaction": 1.0,
+    "feasibleUnits": 1,
+    "designedInfeasibleCase": {
+      "transformerId": "TX-07",
+      "target": 0.005,
+      "budget": 300,
+      "maxLoadReduction": 0.05,
+      "allowCooling": false,
+      "allowMaintenance": false,
+      "feasible": false,
+      "closestRisk": 0.663309160395457,
+      "closestCost": 230.0000000000002,
+      "baseline": 0.7211369673009722
+    },
+    "scipyDifferentialEvolution": {
+      "transformerId": "TX-07",
+      "baseline": 0.7527319938658236,
+      "target": 0.6021855950926589,
+      "budget": 8000.0,
+      "plan": {
+        "load_scale": 0.8596144266382788,
+        "cooling_delta": 0.0005580748260320956,
+        "maintenance": false
+      },
+      "cost": 2466.980480853137,
+      "objective": 2466.980480853137,
+      "note": "SciPy differential evolution is an offline cross-check. The deployed optimizer is an exhaustive grid plus local refinement because the decision space is small and the result is auditable."
+    }
+  },
+  "comparison": {
+    "scenario": "Final state of each transformer, 24-hour horizon, shared shocks within a transformer. Target is 80 percent of that unit's baseline horizon risk. Budget $8,000. Reported optimizer reduction uses the best plan inside the budget when the target is infeasible.",
+    "predictionOnly": {
+      "meanRiskReduction": 0.0,
+      "meanCost": 0.0,
+      "unitsMeetingTarget": 0
+    },
+    "correlationHeuristic": {
+      "choice": "improve cooling by 0.10",
+      "lever": "cooling",
+      "correlations": {
+        "load": 0.26707853654238795,
+        "cooling": -0.5120803926747294,
+        "maintenance": 0.026156164532706472,
+        "voltage": 0.08943730338921861
+      },
+      "rationale": "Choose the actionable variable with the largest absolute correlation with 24-hour failure, and push it against the sign of that correlation. No confounder adjustment.",
+      "meanRiskReduction": 0.009526174101670247,
+      "meanCost": 5600.0,
+      "unitsMeetingTarget": 0
+    },
+    "causalOptimizer": {
+      "meanRiskReduction": 0.0343293585353041,
+      "meanCost": 5999.0,
+      "unitsMeetingTarget": 1
+    }
+  },
+  "summary": {
+    "datasetRows": 16800,
+    "bestPrAuc": 0.6735716592471843,
+    "bestModel": "logistic_regression",
+    "deployedModel": "logistic_regression",
+    "deployedPrAuc": 0.6735716592471843,
+    "discoveryMethod": "lagged-pc",
+    "discoveryF1": 0.5294117647058824,
+    "discoveryPrecision": 1.0,
+    "discoveryRecall": 0.36,
+    "discoveryShd": 16,
+    "meanAbsoluteInterventionError": 0.10946335261797038,
+    "predictionRiskReduction": 0.0,
+    "heuristicRiskReduction": 0.009526174101670247,
+    "optimizerRiskReduction": 0.0343293585353041,
+    "uncertaintyCoverage": 0.8125,
+    "simulationLatencyMs": 0.09553624995533028,
+    "heuristicChoice": "improve cooling by 0.10"
+  },
+  "specHash": "6921490b3984be45"
+}

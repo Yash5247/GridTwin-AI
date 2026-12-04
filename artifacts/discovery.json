@@ -1,0 +1,265 @@
+{
+  "selectedMethod": "lagged-pc",
+  "edges": [
+    {
+      "source": "grid_stress",
+      "target": "grid_stress",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.21206163942556763,
+      "p": 3.7061537196303865e-171,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "ambient_temp_c",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.9301013925614061,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "ambient_temp_c",
+      "lag": 2,
+      "directed": true,
+      "partialR": 0.7528240852061467,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "load_pct",
+      "target": "load_pct",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.5487208505971,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "grid_stress",
+      "target": "load_pct",
+      "lag": 0,
+      "directed": false,
+      "partialR": 0.3943191992396882,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "grid_stress",
+      "target": "voltage_fluctuation_pct",
+      "lag": 0,
+      "directed": false,
+      "partialR": 0.9440107138487811,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "load_pct",
+      "target": "voltage_fluctuation_pct",
+      "lag": 0,
+      "directed": false,
+      "partialR": 0.45386166325481747,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "cooling_efficiency",
+      "target": "cooling_efficiency",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.7084911406399835,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "oil_moisture_ppm",
+      "target": "oil_moisture_ppm",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.6007876425883164,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "oil_moisture_ppm",
+      "lag": 0,
+      "directed": false,
+      "partialR": -0.14861009954889529,
+      "p": 9.03127478738937e-84,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "oil_moisture_ppm",
+      "lag": 1,
+      "directed": true,
+      "partialR": -0.14497092400461906,
+      "p": 9.403654174743869e-80,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "oil_moisture_ppm",
+      "lag": 2,
+      "directed": true,
+      "partialR": -0.14146601823261795,
+      "p": 5.598529499568628e-76,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "winding_temp_c",
+      "target": "winding_temp_c",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.43133588912471466,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "winding_temp_c",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.23006473716303866,
+      "p": 3.4272149747341596e-202,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "load_pct",
+      "target": "winding_temp_c",
+      "lag": 0,
+      "directed": false,
+      "partialR": 0.43161341835934436,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "winding_temp_c",
+      "lag": 0,
+      "directed": false,
+      "partialR": 0.3345088154768132,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "oil_temp_c",
+      "target": "winding_temp_c",
+      "lag": 2,
+      "directed": true,
+      "partialR": -0.25650272620923126,
+      "p": 4.4630535258991877e-253,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "winding_temp_c",
+      "target": "oil_temp_c",
+      "lag": 2,
+      "directed": true,
+      "partialR": 0.21892648283736277,
+      "p": 1.1539351627951048e-182,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "oil_temp_c",
+      "target": "oil_temp_c",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.5545768930023064,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "oil_temp_c",
+      "target": "oil_temp_c",
+      "lag": 2,
+      "directed": true,
+      "partialR": -0.1972264787764649,
+      "p": 1.0392583609691943e-147,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "oil_temp_c",
+      "lag": 2,
+      "directed": true,
+      "partialR": 0.18165719614094364,
+      "p": 4.042565567974752e-125,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "ambient_temp_c",
+      "target": "oil_temp_c",
+      "lag": 0,
+      "directed": false,
+      "partialR": -0.15523059011701035,
+      "p": 2.441376459734728e-91,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "insulation_health",
+      "target": "insulation_health",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.5681554359569768,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "overload_event",
+      "target": "failure_probability",
+      "lag": 0,
+      "directed": true,
+      "partialR": 0.4718226695949801,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "failure_probability",
+      "target": "failure_probability",
+      "lag": 1,
+      "directed": true,
+      "partialR": 0.6439568181692097,
+      "p": 0.0,
+      "method": "lagged-pc"
+    },
+    {
+      "source": "overload_event",
+      "target": "failure_probability",
+      "lag": 1,
+      "directed": true,
+      "partialR": -0.2106989892410341,
+      "p": 6.336884947250306e-169,
+      "method": "lagged-pc"
+    }
+  ],
+  "methods": {
+    "lagged-pc": {
+      "skeleton": {
+        "precision": 1.0,
+        "recall": 0.36,
+        "f1": 0.5294117647058824,
+        "structuralHammingDistance": 16,
+        "truePositives": 9,
+        "falsePositives": 0,
+        "falseNegatives": 16
+      },
+      "edgeCount": 26
+    },
+    "notears-linear": {
+      "skeleton": {
+        "precision": 1.0,
+        "recall": 0.24,
+        "f1": 0.3870967741935484,
+        "structuralHammingDistance": 19,
+        "truePositives": 6,
+        "falsePositives": 0,
+        "falseNegatives": 19
+      },
+      "edgeCount": 6
+    }
+  }
+}

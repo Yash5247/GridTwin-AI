@@ -1,0 +1,18 @@
+{
+  "scheme": "chronological",
+  "justification": "Labels use the next 24 hours, so each split keeps its label window inside the split. This blocks target leakage from future failures.",
+  "hours": 1680,
+  "train": {
+    "startHour": 0,
+    "endHourExclusive": 1152
+  },
+  "validation": {
+    "startHour": 1176,
+    "endHourExclusive": 1320
+  },
+  "test": {
+    "startHour": 1344,
+    "endHourExclusive": 1656
+  },
+  "startTimestamp": "2024-01-01T00:00:00Z"
+}

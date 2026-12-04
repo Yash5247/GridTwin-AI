@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #060910;
+  --panel: #0c121c;
+  --line: rgba(168, 196, 230, 0.16);
+  --text: #e8eef7;
+  --muted: #9aafc6;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 480px at 12% -10%, rgba(57, 214, 255, 0.08), transparent 55%),
+    radial-gradient(700px 420px at 100% 0%, rgba(76, 141, 255, 0.07), transparent 50%),
+    var(--bg);
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(154, 186, 220, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+  z-index: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid #39d6ff;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #243044; border-radius: 99px; }
+
+.panel {
+  background: rgba(12, 18, 28, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+.react-flow__attribution { display: none !important; }
+.react-flow__controls-button {
+  background: #101826 !important;
+  border-bottom-color: rgba(168, 196, 230, 0.16) !important;
+  fill: #d5e4f5 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

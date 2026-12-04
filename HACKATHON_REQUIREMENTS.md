@@ -1,0 +1,41 @@
+# Hackathon requirements
+
+Working rubric from the supplied judging figure, not a second official rulebook:
+
+| Priority | Weight |
+| --- | --- |
+| Technical implementation | 25% |
+| Innovation and originality | 20% |
+| Problem solving and impact | 20% |
+| User experience | 15% |
+| Scalability and feasibility | 10% |
+| Presentation and demo | 10% |
+
+If an official challenge PDF arrives, replace this table with its wording and keep the matrix below.
+
+## Traceability
+
+| # | Requirement | Implementation | Files | Check |
+| --- | --- | --- | --- | --- |
+| 1 | Multivariate time-series ingestion | 16,800 hourly rows, CSV schema, browser validator | `ai/generate.py`, `lib/validation/csv.ts`, `data/transformer_operations.csv` | Pipeline row count; upload a sample |
+| 2 | Maintenance and operational events | Maintenance, overload, failure, cooling degradation | `data/maintenance_events.csv`, command events list | Open Command, select Northbank |
+| 3 | Causal discovery | Lagged PC and NOTEARS | `ai/discover.py`, Causal lab | Evaluation → Discovery |
+| 4 | Correlation versus causal effect | Unadjusted, adjusted, oracle columns and verdicts | `ai/infer.py`, `ai/evaluate.py`, Causal lab | Voltage row and maintenance row |
+| 5 | What-if intervention | Load, cooling, maintenance, voltage clamp | `app/(product)/simulate/page.tsx` | Move sliders; risk changes |
+| 6 | Downstream consequences | Temperature, moisture, insulation, risk deltas | `lib/causal/simulate.ts` | Simulator delta list |
+| 7 | Minimum-cost intervention | Grid search, budget, infeasibility | `lib/causal/optimize.ts`, Optimizer page | Set an impossible target |
+| 8 | Interactive causal graph | Pan, zoom, select, three modes | `app/(product)/causal/page.tsx` | Drag and click a node |
+| 9 | Uncertainty | Percentile bands, bootstrap intervals, coverage | Simulator, Causal lab, Evaluation | Read the band and the CI |
+| 10 | Explainable recommendation | Text from computed outputs | `lib/causal/explain.ts` | Simulator and Optimizer paragraphs |
+| 11 | Functional demonstration dataset | Built-in fleet plus downloadable sample | `artifacts/fleet.json`, `public/demo/` | Use the app with no upload |
+| 12 | Quantitative evaluation | Prediction, discovery, intervention error, policy comparison, latency, coverage | `artifacts/evaluation.json`, Evaluation page | Confirm figures match the artifact |
+
+## Innovation mapping
+
+| Pillar | Where it is real |
+| --- | --- |
+| A. Correlation versus causation | Voltage has a positive unadjusted association and a zero structural effect. Maintenance’s unadjusted sign disagrees with the structural sign. |
+| B. Causal digital twin | `step` updates variables in assignment order, including lags. |
+| C. Counterfactuals | One shared shock path versus the mean of several paths. Both are labeled. |
+| D. Minimum intervention | Cheapest feasible grid point, or an explicit infeasible result. |
+| E. Uncertainty | Intervals, assumptions, and the sentence that evidence can be insufficient. |
