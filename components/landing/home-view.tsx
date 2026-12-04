@@ -43,46 +43,46 @@ export function HomeView() {
         <Link href="/" className="text-sm tracking-[0.22em] text-cyan">GRIDTWIN</Link>
         <div className="flex items-center gap-4 text-sm text-muted">
           <span className="hidden sm:inline">SNH-AI-01</span>
-          <Link href="/command" className="rounded-full border border-white/15 px-4 py-2 text-white">Enter command</Link>
+          <Link href="/command" className="rounded-md border border-white/15 px-4 py-2 text-white">Enter command</Link>
         </div>
       </header>
 
       <section className="grid items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.15fr_0.85fr] md:px-10">
         <div>
-          <p className="kicker">Artificial intelligence · CausalTwin</p>
-          <h1 className="mt-4 max-w-3xl text-5xl font-medium leading-[1.02] tracking-tight md:text-7xl">
-            From predicting failures to preventing them.
+          <p className="kicker">Transformer operations · Synthetic fleet</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-tight lg:text-6xl">
+            Test a transformer intervention before you act.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
             GridTwin is a causal digital twin for power transformers. It estimates which signals merely move together, which ones drive failure, and which intervention meets a risk target at the lowest cost.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/simulate?unit=${unit.id}`} className="inline-flex items-center gap-2 rounded-full bg-cyan px-5 py-3 text-sm font-medium text-ink">
+            <Link href={`/simulate?unit=${unit.id}`} className="inline-flex items-center gap-2 rounded-md bg-amber px-5 py-3 text-sm font-medium text-ink">
               Run the Northbank demo <ArrowRight size={16} />
             </Link>
-            <Link href="/causal" className="rounded-full border border-white/15 px-5 py-3 text-sm">Open the causal lab</Link>
+            <Link href="/causal" className="rounded-md border border-white/15 px-5 py-3 text-sm">Open the causal lab</Link>
           </div>
-          <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4">
+          <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-line pt-4">
             <Stat label="Best PR-AUC" value={summary.bestPrAuc.toFixed(2)} />
             <Stat label="Discovery F1" value={summary.discoveryF1.toFixed(2)} />
             <Stat label="Band coverage" value={formatPercent(summary.uncertaintyCoverage, 0)} />
           </dl>
         </div>
-        <div className="panel p-5 shadow-panel">
+        <div className="panel p-5 ">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="kicker">Live structural twin</p>
+              <p className="kicker">24-hour intervention preview</p>
               <h2 className="mt-2 text-2xl">{unit.name} · {unit.kv} kV</h2>
               <p className="text-sm text-muted">{unit.substation} · age {unit.ageYears.toFixed(1)} years</p>
             </div>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted">Seed 704</span>
+            <span className="rounded-md border border-white/10 px-3 py-1 text-xs text-muted">Synthetic scenario</span>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-white/5 p-4">
+            <div className="rounded-md bg-white/5 p-4">
               <div className="kicker">Baseline 24h risk</div>
               <div className="mono mt-2 text-3xl">{formatPercent(result.baselineRisk)}</div>
             </div>
-            <div className="rounded-2xl bg-cyan/10 p-4">
+            <div className="rounded-md bg-cyan/10 p-4">
               <div className="kicker">After load cut</div>
               <div className="mono mt-2 text-3xl text-cyan">{formatPercent(result.intervenedRisk)}</div>
             </div>

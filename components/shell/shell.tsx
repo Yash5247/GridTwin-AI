@@ -21,15 +21,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="p-8 text-muted">Loading the fleet…</div>}>
       <FleetProvider>
-        <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
-          <aside className="border-b border-white/10 bg-[#070c14]/90 md:min-h-screen md:border-b-0 md:border-r">
+        <div className="min-h-screen md:grid md:grid-cols-[205px_minmax(0,1fr)]">
+          <aside className="border-b border-white/10 bg-panel md:min-h-screen md:border-b-0 md:border-r">
             <div className="flex items-center justify-between px-5 py-5 md:block">
               <Link href="/" className="block">
                 <div className="text-[11px] tracking-[0.22em] text-cyan">GRIDTWIN</div>
                 <div className="mt-1 text-sm text-muted">Causal digital twin</div>
               </Link>
             </div>
-            <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3">
+            <nav aria-label="Product navigation" className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3">
               {links.map((link) => {
                 const active = pathname === link.href;
                 const Icon = link.icon;
@@ -37,9 +37,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted",
-                      active && "bg-white/8 text-white",
+                      "flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm text-muted",
+                      active && "border-l-2 border-amber bg-panel2 text-white",
                     )}
                   >
                     <Icon size={16} />
@@ -49,10 +50,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
             <div className="hidden px-5 pb-6 md:block">
-              <div className="mt-8 rounded-2xl border border-white/10 p-3 text-xs leading-5 text-muted">
+              <div className="mt-8 rounded-md border border-white/10 p-3 text-xs leading-5 text-muted">
                 SNH-AI-01 · CausalTwin
                 <br />
-                Synthetic research prototype. Not a grid operating system.
+                Synthetic research prototype.
               </div>
             </div>
           </aside>

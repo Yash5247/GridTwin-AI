@@ -26,20 +26,23 @@ export default function CommandPage() {
     <div>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="kicker">Fleet command</p>
-          <h1 className="mt-2 text-3xl md:text-4xl">Ten transformers, one structural model.</h1>
+          <p className="kicker">Operations / Fleet</p>
+          <h1 className="mt-2 text-3xl md:text-4xl">Transformer control room</h1>
         </div>
         <p className="max-w-md text-sm leading-6 text-muted">
           Structural 24-hour risk is rolled forward from the last observed state. The predictive score is a separate logistic model of failure within 24 hours. They answer different questions.
         </p>
       </header>
-      <div className="mt-6 grid gap-4 lg:grid-cols-[300px_1fr]">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[255px_minmax(0,1fr)]">
         <div className="panel max-h-[760px] overflow-auto p-2">
+          <h2 className="border-b border-line px-3 py-2 text-sm font-semibold">Fleet roster</h2>
+          <p className="px-3 py-2 text-xs text-muted">Modeled 24-hour failure risk</p>
           {summaries.map((item) => (
             <button
               key={item.unit.id}
               onClick={() => select(item.unit.id)}
-              className={cn("mb-1 w-full rounded-2xl px-3 py-3 text-left", item.unit.id === selected.id ? "bg-white/8" : "hover:bg-white/5")}
+              aria-pressed={item.unit.id === selected.id}
+              className={cn("mb-1 w-full rounded-md px-3 py-3 text-left", item.unit.id === selected.id ? "border-l-2 border-amber bg-panel2" : "hover:bg-white/5")}
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-medium">{item.unit.name}</span>
@@ -64,8 +67,8 @@ export default function CommandPage() {
                 <p className="text-sm text-muted">{selected.substation} · commissioned {selected.commissioned} · age {selected.ageYears.toFixed(1)} years</p>
               </div>
               <div className="flex gap-2">
-                <Link className="rounded-full bg-cyan px-4 py-2 text-sm font-medium text-ink" href={`/simulate?unit=${selected.id}`}>Simulate</Link>
-                <Link className="rounded-full border border-white/15 px-4 py-2 text-sm" href={`/optimize?unit=${selected.id}`}>Optimize</Link>
+                <Link className="rounded-md bg-amber px-4 py-2 text-sm font-medium text-ink" href={`/simulate?unit=${selected.id}`}>Simulate</Link>
+                <Link className="rounded-md border border-white/15 px-4 py-2 text-sm" href={`/optimize?unit=${selected.id}`}>Optimize</Link>
               </div>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -74,15 +77,16 @@ export default function CommandPage() {
               <Metric label="Hourly structural risk" value={formatPercent(selected.state.failure_probability)} hint="Risk equation at the last hour" />
             </div>
           </div>
-          <div className="panel h-72 p-4">
+          <div className="panel h-72 overflow-hidden p-4">
             <p className="kicker px-2">Last 72 hours · winding temperature and load</p>
             <ResponsiveContainer width="100%" height="86%">
               <AreaChart data={chart}>
                 <XAxis dataKey="t" hide />
-                <YAxis stroke="#9aafc6" fontSize={11} />
+                <YAxis yAxisId="temperature" stroke="#efbc69" fontSize={11} unit="°" width={40} />
+                <YAxis yAxisId="load" orientation="right" stroke="#a8cbbc" fontSize={11} unit="%" width={40} />
                 <Tooltip contentStyle={{ background: "#0c121c", border: "1px solid rgba(168,196,230,0.2)" }} />
-                <Area dataKey="winding" name="Winding °C" stroke="#39d6ff" fill="#39d6ff22" />
-                <Area dataKey="load" name="Load %" stroke="#c3b6ff" fill="#c3b6ff18" />
+                <Area yAxisId="temperature" dataKey="winding" name="Winding °C" stroke="#efbc69" fill="#efbc6922" />
+                <Area yAxisId="load" dataKey="load" name="Load %" stroke="#a8cbbc" fill="#a8cbbc18" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -123,7 +127,7 @@ export default function CommandPage() {
 
 function Metric({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl bg-white/5 p-4">
+    <div className="rounded-md bg-white/5 p-4">
       <div className="kicker">{label}</div>
       <div className="mono mt-2 text-3xl">{value}</div>
       <div className="mt-1 text-xs text-muted">{hint}</div>

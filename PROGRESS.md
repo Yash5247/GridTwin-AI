@@ -23,3 +23,7 @@
 - In-browser interaction pass (the browser tool was unavailable in this session)
 - GitHub remote and Vercel deployment, which need the participant’s authenticated accounts
 - Recorded demonstration video
+
+## Operations UI
+
+- Reworked the landing page around the interactive Northbank scenario. Updated product navigation, fleet selection, and telemetry styling. Winding temperature and load now use separate labeled axes.
