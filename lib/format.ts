@@ -2,6 +2,14 @@ export function formatPercent(value: number, digits = 1) {
   return `${(value * 100).toFixed(digits)}%`;
 }
 
+export function formatPoints(delta: number, digits = 1) {
+  const points = delta * 100;
+  const abs = Math.abs(points).toFixed(digits);
+  if (points > 0.05) return `+${abs} pp`;
+  if (points < -0.05) return `−${abs} pp`;
+  return `0.0 pp`;
+}
+
 export function formatNumber(value: number, digits = 1) {
   return value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
 }

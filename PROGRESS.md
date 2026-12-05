@@ -9,6 +9,10 @@
 - G-computation, cluster bootstrap, oracle contrasts, verdicts
 - Shared-noise simulator and budgeted grid optimizer
 - Next.js routes for the landing page and six product views
+- Command search, status and region filters, sensor board, series chart, and an in-budget plan that opens in the simulator
+- Simulator presets, query-linked plans, metric switch, cost, and scenario download
+- Optimizer scenario presets, cost split, and simulate links
+- Operations panel for the Northbank shift: maintenance unavailable for six hours, load versus cooling on a labeled 24-hour horizon, and the in-budget plan when a target is infeasible
 - Property tests for the assignment and the optimizer
 
 ## Verified

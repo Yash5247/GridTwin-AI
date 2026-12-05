@@ -33,7 +33,7 @@ export default function LabPage() {
       <Tabs.Root defaultValue="prediction" className="mt-6">
         <Tabs.List className="flex gap-2 overflow-x-auto text-sm">
           {["prediction", "discovery", "interventions", "benchmark", "upload"].map((tab) => (
-            <Tabs.Trigger key={tab} value={tab} className="rounded-full border border-white/10 px-4 py-2 capitalize data-[state=active]:bg-white data-[state=active]:text-ink">
+            <Tabs.Trigger key={tab} value={tab} className="choice capitalize data-[state=active]:border-amber data-[state=active]:text-amber">
               {tab}
             </Tabs.Trigger>
           ))}

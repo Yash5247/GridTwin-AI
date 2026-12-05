@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DEMO_UNIT_ID, fleet, fleetSummaries, type FleetUnit } from "@/lib/fleet";
 
 type Summary = ReturnType<typeof fleetSummaries>[number];
@@ -17,6 +17,8 @@ const FleetContext = createContext<FleetContextValue | null>(null);
 
 export function FleetProvider({ children }: { children: React.ReactNode }) {
   const params = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
   const summaries = useMemo(() => fleetSummaries(), []);
   const requested = params.get("unit");
   const initial = summaries.find((item) => item.unit.id === requested)?.unit.id ?? summaries[0]?.unit.id ?? DEMO_UNIT_ID;
@@ -27,7 +29,13 @@ export function FleetProvider({ children }: { children: React.ReactNode }) {
   }, [requested]);
 
   const summary = summaries.find((item) => item.unit.id === selectedId) ?? summaries[0];
-  const value = { summaries, selected: summary.unit, summary, select: setSelectedId };
+  const select = (id: string) => {
+    setSelectedId(id);
+    const next = new URLSearchParams(params.toString());
+    next.set("unit", id);
+    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
+  };
+  const value = { summaries, selected: summary.unit, summary, select };
   return <FleetContext.Provider value={value}>{children}</FleetContext.Provider>;
 }
 

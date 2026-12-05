@@ -7,7 +7,6 @@ import { useFleet } from "@/components/shell/fleet-context";
 import { ABSENT_EDGES, GRAPH_NODES, STRUCTURAL_EDGES, nodeById } from "@/lib/causal/graph";
 import { evaluation } from "@/lib/fleet";
 import { formatPercent } from "@/lib/format";
-import { cn } from "@/lib/cn";
 
 type Mode = "structural" | "discovered" | "overlay";
 
@@ -41,9 +40,9 @@ export default function CausalPage() {
           <p className="kicker">Causal intelligence lab</p>
           <h1 className="mt-2 text-3xl md:text-4xl">The graph is a claim, not a decoration.</h1>
         </div>
-        <div className="flex rounded-full border border-white/10 p-1 text-sm">
+        <div className="flex gap-1 text-sm" role="group" aria-label="Graph">
           {(["structural", "discovered", "overlay"] as Mode[]).map((item) => (
-            <button key={item} className={cn("rounded-full px-3 py-1.5 capitalize", mode === item && "bg-white text-ink")} onClick={() => setMode(item)}>
+            <button key={item} type="button" className="choice capitalize" aria-pressed={mode === item} onClick={() => setMode(item)}>
               {item}
             </button>
           ))}

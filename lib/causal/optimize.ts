@@ -37,15 +37,45 @@ export type OptimizerResult = {
   reason: string;
 };
 
-export function planCost(plan: Plan, horizon = 24) {
+export function costParts(plan: Plan, horizon = 24) {
   const costs = scmSpec.costs;
   const days = horizon / 24;
   const loadScale = plan.loadScale ?? 1;
   const cooling = plan.coolingDelta ?? 0;
-  const loadCost = Math.max(0, 1 - loadScale) * 100 * costs.loadUsdPerPctPerDay * days;
-  const coolingCost = cooling <= 0 ? 0 : costs.coolingBaseUsd + costs.coolingUsdPerPoint * cooling * 100;
-  const maintenanceCost = plan.maintenance ? costs.maintenanceUsd : 0;
-  return loadCost + coolingCost + maintenanceCost;
+  return {
+    load: Math.max(0, 1 - loadScale) * 100 * costs.loadUsdPerPctPerDay * days,
+    cooling: cooling <= 0 ? 0 : costs.coolingBaseUsd + costs.coolingUsdPerPoint * cooling * 100,
+    maintenance: plan.maintenance ? costs.maintenanceUsd : 0,
+  };
+}
+
+export function planCost(plan: Plan, horizon = 24) {
+  const parts = costParts(plan, horizon);
+  return parts.load + parts.cooling + parts.maintenance;
+}
+
+export function simulatorQuery(unitId: string, candidate: { loadScale: number; coolingDelta: number; maintenance: boolean }, horizon = 24) {
+  const params = new URLSearchParams({
+    unit: unitId,
+    load: String(Math.round((1 - candidate.loadScale) * 100)),
+    cooling: String(candidate.coolingDelta),
+    maint: candidate.maintenance ? "1" : "0",
+    voltage: "0",
+    horizon: String(horizon),
+  });
+  return `/simulate?${params.toString()}`;
+}
+
+export function optimizerQuery(unitId: string, input: { target: number; budget: number; maxLoad: number; cooling: boolean; maintenance: boolean }) {
+  const params = new URLSearchParams({
+    unit: unitId,
+    target: input.target.toFixed(2),
+    budget: String(Math.round(input.budget)),
+    maxload: String(input.maxLoad),
+    cooling: input.cooling ? "1" : "0",
+    maint: input.maintenance ? "1" : "0",
+  });
+  return `/optimize?${params.toString()}`;
 }
 
 function quantile(values: number[], q: number) {
