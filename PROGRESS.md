@@ -13,6 +13,12 @@
 - Simulator presets, query-linked plans, metric switch, cost, and scenario download
 - Optimizer scenario presets, cost split, and simulate links
 - Operations panel for the Northbank shift: maintenance unavailable for six hours, load versus cooling on a labeled 24-hour horizon, and the in-budget plan when a target is infeasible
+- Guided demo at `/demo`: 6-hour inspect, load and cooling presets, budget search, and a computed explanation. Landing states data provenance that the repository can support
+
+## Unverified, and therefore not shown as facts
+
+- A public dataset referred to as AI4: no title, source URL, licence, or pipeline use is recorded in this repository
+- Internship or company participation: no approved wording or evidence is in the repository
 - Property tests for the assignment and the optimizer
 
 ## Verified

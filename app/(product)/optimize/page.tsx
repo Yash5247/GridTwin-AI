@@ -147,7 +147,7 @@ export default function OptimizePage() {
             <p className="mt-3 text-sm leading-6 text-muted">{explanation}</p>
           </div>
           <div className="panel h-72 p-3">
-            <p className="kicker">Cost (USD) against 24h structural risk (%)</p>
+            <p className="kicker">Planning credits against 24-hour structural risk (%)</p>
             <ResponsiveContainer width="100%" height="88%">
               <ScatterChart margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
                 <CartesianGrid stroke="#39473e" />

@@ -144,7 +144,7 @@ export function optimize(initial: TwinState, unit: UnitStatic, startHour: number
   } else if (recommended) {
     reason = `This is the lowest-cost grid point whose ${guard} 24-hour structural risk is at or below the target and whose cost is inside the budget.`;
   } else {
-    reason = `No grid point satisfies both constraints. The lowest ${guard} risk inside the budget is ${(bestInBudget.meanRisk * 100).toFixed(1)}%, at ${Math.round(bestInBudget.cost)} USD.`;
+    reason = `No grid point satisfies both constraints. The lowest ${guard} risk inside the budget is ${(bestInBudget.meanRisk * 100).toFixed(1)}%, at ${Math.round(bestInBudget.cost)} planning credits.`;
   }
 
   return {

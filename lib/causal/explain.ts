@@ -1,6 +1,6 @@
 import type { Candidate } from "@/lib/causal/optimize";
 import type { SimulationComparison } from "@/lib/causal/simulate";
-import { formatPercent, formatUsd } from "@/lib/format";
+import { formatCredits, formatPercent } from "@/lib/format";
 
 export function explainSimulation(input: { name: string; planLabel: string; result: SimulationComparison; spurious: boolean }) {
   const { result } = input;
@@ -22,5 +22,5 @@ export function explainRecommendation(name: string, result: { recommended: Candi
     plan.maintenance ? "perform maintenance at the first hour" : null,
   ].filter(Boolean);
   const actionText = actions.length ? actions.join(", ") : "make no change";
-  return `${result.reason} For ${name}, ${actionText}. Estimated cost ${formatUsd(plan.cost)}. Mean horizon risk moves from ${formatPercent(result.baseline.meanRisk)} to ${formatPercent(plan.meanRisk)} (band ${formatPercent(plan.p10)}–${formatPercent(plan.p90)}).`;
+  return `${result.reason} For ${name}, ${actionText}. Estimated cost ${formatCredits(plan.cost)}. Mean horizon risk moves from ${formatPercent(result.baseline.meanRisk)} to ${formatPercent(plan.meanRisk)} (band ${formatPercent(plan.p10)}–${formatPercent(plan.p90)}).`;
 }

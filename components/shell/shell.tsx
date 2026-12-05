@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Activity, BookOpen, GitBranch, LineChart, SlidersHorizontal, Target } from "lucide-react";
+import { Activity, BookOpen, Compass, GitBranch, LineChart, SlidersHorizontal, Target } from "lucide-react";
 import { FleetProvider, useFleet } from "@/components/shell/fleet-context";
 import { cn } from "@/lib/cn";
 import { formatPercent } from "@/lib/format";
 import { maintenanceDelayed, SHIFT } from "@/lib/shift";
 
 const links = [
+  { href: "/demo", label: "Guided demo", icon: Compass },
   { href: "/command", label: "Command", icon: Activity },
   { href: "/causal", label: "Causal lab", icon: GitBranch },
   { href: "/simulate", label: "Simulator", icon: SlidersHorizontal },

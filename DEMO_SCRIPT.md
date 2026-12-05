@@ -1,49 +1,27 @@
 # Demo script
 
-Provisional length: 3 minutes. No video file is in the repository. Record the screen after `npm run dev`, with the browser at a 1440×900 window. Use the deterministic Northbank path: seed 704 in the browser. Spoken figures should be read off the screen, because the Monte Carlo band moves slightly with the draw count on each page.
+About one minute for a first-time judge. No video file is in the repository. Start with `npm run dev` or `npx next start`, browser at 1440×900, then repeat the same clicks at 390 px wide if you are checking the layout. Spoken figures must be read off the screen. The 6-hour demo and the 24-hour pages do not share a horizon, so do not quote one number as the other.
 
-## Setup
+## What the two kinds of number mean
 
-1. Start at `/`.
-2. Keep the network tab closed. Everything is local.
-3. If a control does not move a number, stop and fix it before recording. Do not describe a static card as a simulation.
+A predictive score estimates whether a failure occurs during a future window. It does not name a lever. An intervention test edits load or cooling inside the structural assignment, keeps the same shocks as the baseline, and reports how the modelled risk and winding temperature move. The causal lab is a third view: it shows associations estimated on the synthetic fleet, including a signal that can correlate with failure and still have no modelled effect.
 
-## 0:00–0:20 — Problem
+## Click sequence
 
-Say: predicting that a transformer may fail does not tell an operator which physical lever to pull. A correlated alarm can be the wrong knob.
+1. Open `/`. Read the heading “Choose an intervention for an overheating transformer.” In the panel, read “TX-07 · Peak-demand demo”, the latest winding temperature, the IST timestamp, and the six-hour maintenance delay. Point at the predictive score and say it is a separate 24-hour model.
+2. Click **Start guided demo**. The address becomes `/demo?unit=TX-07`.
+3. Under Inspect, read the 6-hour simulated baseline and the sentence that it is not the predictive score.
+4. Click **Reduce load**. The result panel appears. Read the inputs (load scale 0.85, cooling delta 0.00, maintenance off), the risk change in percentage points, and the winding change in °C. The chart horizon is 6 hours. The baseline is dashed. The intervention is amber.
+5. Click **Improve cooling**. Read the new inputs (load scale 1.00, cooling delta 0.10) and the new risk and temperature figures.
+6. Click **Reset plan**. The risk change returns to 0.0 pp and the inputs return to an unchanged plan.
+7. Click **Reduce load** again, then **Find a plan within budget**. Read the cost in planning credits, the 6-hour outcome, and whether the target was met. If the screen says the target was missed, read the best in-budget plan and the remaining gap. Maintenance stays off because the crew is six hours away.
+8. Click **Why this result?** Read the short chain and the evidence line: structural simulation, seed 704, 10 shared paths, 6-hour horizon.
+9. Click **Open the causal lab**. Select Voltage fluctuation. Say this is the worked example of a correlated signal with no modelled intervention effect.
 
-Show the three cards under the headline.
+Optional, if time remains: open `/optimize?unit=TX-07&target=0.08&budget=8000&maxload=0.3&cooling=1&maint=0`. That page is a 24-hour search. Read the infeasible state and the best in-budget plan. Do not describe those 24-hour figures as the six-hour demo.
 
-## 0:20–0:40 — Product
+## Do not claim
 
-Say: GridTwin is a structural twin. The number on the right is recomputed from the assignment when load changes. The fleet is synthetic.
-
-Drag the landing slider and point at the winding-temperature sentence.
-
-## 0:40–1:10 — Causal lab
-
-Open Causal lab. Stay on Structural. Click Voltage fluctuation and read the trap note. Switch to Overlay and point at a green recovered edge and a red missed edge. Scroll to the table. Read the voltage row: the unadjusted association is positive and the structural oracle is zero. Read the maintenance row: the unadjusted sign and the structural sign disagree because maintenance is assigned to units that are already in poor condition.
-
-## 1:10–1:45 — Simulator
-
-Open `/simulate?unit=TX-07`. Reset. Turn on “Clamp voltage fluctuation” only. Point at the small risk reduction. Turn the clamp off, set load reduction to 15%, and point at the winding chart and the larger risk reduction. Say that both runs share shocks, so the difference is the mechanism, not a new weather draw.
-
-## 1:45–2:15 — Optimizer
-
-Open Optimizer on Northbank. Set the target to 8% and the budget to $8,000. Read the infeasible result and the best plan that does fit the budget. Raise the target until a plan appears. Point at the cost and the risk band. Say the search refuses a promise the 24-hour physics cannot keep.
-
-## 2:15–2:40 — Evaluation
-
-Open Evaluation. Show the model table, the discovery F1, and the benchmark chart. Say the prediction-only policy does not change a mechanism, and the correlation heuristic is the cooling action chosen by absolute correlation. Read the coverage and the latency from the Interventions tab. Do not add a dollar savings claim.
-
-## 2:40–3:00 — Close
-
-Say: the twin is a synthetic research prototype. Discovery is incomplete, intervals from ten assets are wide, and the structural model is not a certified transformer model. The useful distinction is that the system can decline a lever and decline an impossible target.
-
-## Capture checklist
-
-- Landing slider moves both risk numbers.
-- Causal overlay is visible.
-- Voltage-only simulation is near zero; load simulation is not.
-- Optimizer infeasible state is readable.
-- Evaluation chart matches `artifacts/evaluation.json`.
+- A public dataset named AI4. The repository does not record its title, source URL, licence, or any use in training or evaluation.
+- An internship, an employer dataset, or a company validation. No approved wording for those claims is in the repository.
+- That planning credits are a tariff. The specification file labels the same schedule as USD. The product treats it as a planning schedule.

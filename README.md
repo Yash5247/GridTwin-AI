@@ -46,7 +46,8 @@ See `.env.example`. There are no API keys.
 
 | Path | What a judge can do |
 | --- | --- |
-| `/` | Read the claim and move Northbank’s load |
+| `/` | Start the guided demo or read data and methods |
+| `/demo` | Inspect TX-07, compare load and cooling, then search a 6-hour budget |
 | `/command` | Compare structural and predictive risk across the fleet |
 | `/causal` | Inspect the structural graph, the discovered graph, and the overlay |
 | `/simulate` | Intervene and read downstream changes |
