@@ -22,9 +22,9 @@
 
 ## Submission package
 
-- [x] README with setup and Vercel notes
+- [x] README with the one-minute path, setup, and Vercel notes
 - [x] Demo script, not a claim that a video exists
-- [ ] GitHub repository URL
+- [x] GitHub repository URL: https://github.com/Yash5247/GridTwin-AI
 - [ ] Vercel deployment URL
 - [ ] Demo video file, recorded from `DEMO_SCRIPT.md`
 - [ ] Confirm the official challenge wording if a PDF is released

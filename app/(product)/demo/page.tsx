@@ -6,7 +6,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import { useFleet } from "@/components/shell/fleet-context";
 import { chartAxis, chartTooltip } from "@/components/ui/chart";
 import { comparePlans, type Plan } from "@/lib/causal/simulate";
-import { optimize, simulatorQuery } from "@/lib/causal/optimize";
+import { optimize, optimizerQuery, simulatorQuery } from "@/lib/causal/optimize";
 import { hashSeed } from "@/lib/causal/prng";
 import type { TwinState } from "@/lib/causal/step";
 import { unitStatic } from "@/lib/fleet";
@@ -193,6 +193,12 @@ export default function GuidedDemoPage() {
             {decisionSim && (
               <p className="mt-2 text-sm">On the shared path, winding temperature changes by {decisionSim.deltas.winding.toFixed(1)}°C.</p>
             )}
+            <p className="mt-3 text-sm">
+              <Link className="underline" href={simulatorQuery(selected.id, focus, HORIZON)}>Compare this plan in the simulator</Link>
+              <span className="text-muted"> · same {HORIZON}-hour inputs. </span>
+              <Link className="underline" href={optimizerQuery(selected.id, { target: SHIFT.targetRisk, budget: SHIFT.budget, maxLoad: SHIFT.maxLoadReduction, cooling: true, maintenance: !delayed })}>Open the 24-hour optimizer</Link>
+              <span className="text-muted"> · a separate horizon, so its risk figure will differ.</span>
+            </p>
           </div>
         )}
       </section>

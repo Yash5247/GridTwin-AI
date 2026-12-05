@@ -13,7 +13,8 @@
 - Simulator presets, query-linked plans, metric switch, cost, and scenario download
 - Optimizer scenario presets, cost split, and simulate links
 - Operations panel for the Northbank shift: maintenance unavailable for six hours, load versus cooling on a labeled 24-hour horizon, and the in-budget plan when a target is infeasible
-- Guided demo at `/demo`: 6-hour inspect, load and cooling presets, budget search, and a computed explanation. Landing states data provenance that the repository can support
+- Guided demo at `/demo`: 6-hour inspect, load and cooling presets, budget search, and a computed explanation. The budget result opens that same 6-hour plan in the simulator and links the separate 24-hour optimizer. Landing states data provenance that the repository can support
+- Judge-facing README with the one-minute path, labelled metrics, and the claims this repository cannot support
 
 ## Unverified, and therefore not shown as facts
 
@@ -24,12 +25,11 @@
 ## Verified
 
 - `python -m unittest ai.tests.test_scm` passed
-- `npm test` passed, including Python/TypeScript parity
-- `npm run build` completed and prerendered every route
-- Local requests to `/`, `/command`, `/causal`, `/simulate`, `/optimize`, `/lab`, and `/methodology` returned the expected copy
+- `npm test` passed, 10 tests, including Python/TypeScript parity
+- `npm run build` completed and prerendered every route, including `/demo`
+- The guided flow, both presets, the budget result, the 6-hour simulator handoff, and the 24-hour optimizer link were checked in the browser against the model output
 
 ## Not done
 
-- In-browser interaction pass (the browser tool was unavailable in this session)
-- GitHub remote and Vercel deployment, which need the participant’s authenticated accounts
+- Vercel deployment URL, which needs the participant’s authenticated account and a browser check of the live site
 - Recorded demonstration video

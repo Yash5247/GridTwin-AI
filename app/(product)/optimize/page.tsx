@@ -151,7 +151,7 @@ export default function OptimizePage() {
             <ResponsiveContainer width="100%" height="88%">
               <ScatterChart margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
                 <CartesianGrid stroke="#39473e" />
-                <XAxis dataKey="cost" name="Cost" unit="$" {...chartAxis} />
+                <XAxis dataKey="cost" name="Cost" unit=" cr" {...chartAxis} />
                 <YAxis dataKey="risk" name="Risk" unit="%" {...chartAxis} width={48} />
                 <Tooltip cursor={{ strokeDasharray: "3 3" }} contentStyle={chartTooltip} />
                 <Legend />

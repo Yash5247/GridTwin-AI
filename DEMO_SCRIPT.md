@@ -18,7 +18,7 @@ A predictive score estimates whether a failure occurs during a future window. It
 8. Click **Why this result?** Read the short chain and the evidence line: structural simulation, seed 704, 10 shared paths, 6-hour horizon.
 9. Click **Open the causal lab**. Select Voltage fluctuation. Say this is the worked example of a correlated signal with no modelled intervention effect.
 
-Optional, if time remains: open `/optimize?unit=TX-07&target=0.08&budget=8000&maxload=0.3&cooling=1&maint=0`. That page is a 24-hour search. Read the infeasible state and the best in-budget plan. Do not describe those 24-hour figures as the six-hour demo.
+Optional, if time remains: on the budget result, click **Compare this plan in the simulator**. The address carries the same six-hour load, cooling, and maintenance inputs. Then click **Open the 24-hour optimizer**, or open `/optimize?unit=TX-07&target=0.08&budget=8000&maxload=0.3&cooling=1&maint=0` directly. That page is a 24-hour search. Read the infeasible state and the best in-budget plan. Do not describe those 24-hour figures as the six-hour demo.
 
 ## Do not claim
 
