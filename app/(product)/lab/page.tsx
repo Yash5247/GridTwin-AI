@@ -4,6 +4,7 @@ import { useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { evaluation } from "@/lib/fleet";
+import holdout from "@/artifacts/policy-holdout.json";
 import { validateCsv, type QualityReport } from "@/lib/validation/csv";
 import { formatPercent } from "@/lib/format";
 
@@ -30,6 +31,18 @@ export default function LabPage() {
       <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
         {evaluation.dataset.rows.toLocaleString()} hourly records, {evaluation.dataset.transformers} transformers, {evaluation.dataset.hoursPerTransformer} hours each. Hourly failure rate {formatPercent(evaluation.dataset.failureHourRate)}. Seed {evaluation.seed}. Nothing on this page is a placeholder metric.
       </p>
+      <section className="panel mt-6 p-4 text-sm leading-6" aria-labelledby="holdout-heading">
+        <p className="kicker">Fresh simulations · 24-hour horizon · ten fixed assets</p>
+        <h2 id="holdout-heading" className="mt-1 text-xl">Out-of-sample policy test</h2>
+        <p className="mt-2 text-muted">Plans are chosen on {holdout.configuration.planningDraws} planning draws and then frozen. The scores below use {holdout.configuration.evaluationDraws} fresh draws. This does not replace the published benchmark in the study artifact.</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <HoldoutStat label="No action" reduction={holdout.summary.noAction.meanRiskReductionPp} cost={holdout.summary.noAction.meanCostCredits} met={holdout.summary.noAction.unitsMeetingTarget} />
+          <HoldoutStat label="Cooling +0.10" reduction={holdout.summary.heuristic.meanRiskReductionPp} cost={holdout.summary.heuristic.meanCostCredits} met={holdout.summary.heuristic.unitsMeetingTarget} />
+          <HoldoutStat label="Frozen optimizer" reduction={holdout.summary.optimizer.meanRiskReductionPp} cost={holdout.summary.optimizer.meanCostCredits} met={holdout.summary.optimizer.unitsMeetingTarget} />
+        </div>
+        <p className="mt-3">Paired optimizer-minus-heuristic difference {holdout.summary.pairedOptimizerMinusHeuristicPp.toFixed(3)} percentage points. Monte Carlo standard error {holdout.summary.pairedDifferenceMcSePp.toFixed(3)} percentage points. Optimizer worse on {holdout.summary.optimizerWorseCount} of 10 transformers.</p>
+        <p className="mt-2 text-muted">{holdout.configuration.monteCarloSe} Mean cost is in planning credits. The published in-sample study remains 3.43 percentage points for the optimizer and 0.95 for the cooling heuristic.</p>
+      </section>
       <Tabs.Root defaultValue="prediction" className="mt-6">
         <Tabs.List className="flex gap-2 overflow-x-auto text-sm">
           {["prediction", "discovery", "interventions", "benchmark", "upload"].map((tab) => (
@@ -101,7 +114,7 @@ export default function LabPage() {
           </div>
           <div className="panel p-4 text-sm leading-6">
             <p>{evaluation.comparison.scenario}</p>
-            <p className="mt-3">Heuristic choice: {evaluation.comparison.correlationHeuristic.choice}. Units meeting the 0.08 target — prediction {evaluation.comparison.predictionOnly.unitsMeetingTarget}, heuristic {evaluation.comparison.correlationHeuristic.unitsMeetingTarget}, optimizer {evaluation.comparison.causalOptimizer.unitsMeetingTarget}.</p>
+            <p className="mt-3">Heuristic choice: {evaluation.comparison.correlationHeuristic.choice}. Units meeting their own target — prediction {evaluation.comparison.predictionOnly.unitsMeetingTarget}, heuristic {evaluation.comparison.correlationHeuristic.unitsMeetingTarget}, optimizer {evaluation.comparison.causalOptimizer.unitsMeetingTarget}. This tab is the published in-sample benchmark, not the fresh-draw test above.</p>
             <p className="mt-3 text-muted">The prediction-only policy identifies risk and does not change a mechanism, so its risk reduction is zero by construction. That is the comparison, not a claim that prediction is useless.</p>
           </div>
         </Tabs.Content>
@@ -131,6 +144,16 @@ export default function LabPage() {
           )}
         </Tabs.Content>
       </Tabs.Root>
+    </div>
+  );
+}
+
+function HoldoutStat({ label, reduction, cost, met }: { label: string; reduction: number; cost: number; met: number }) {
+  return (
+    <div className="border border-line p-3">
+      <dt className="kicker">{label}</dt>
+      <dd className="mono mt-1 text-lg">{reduction.toFixed(3)} pp</dd>
+      <dd className="mt-1 text-muted">{Math.round(cost).toLocaleString("en-IN")} cr · {met} of 10 meet the frozen target</dd>
     </div>
   );
 }

@@ -31,7 +31,7 @@ export function HomeView() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link className="rounded-md bg-amber px-4 py-2 text-sm font-medium text-ink" href={`/demo?unit=${unit.id}`}>
-              Start guided demo
+              Start TX-07 investigation
             </Link>
             <a className="rounded-md border border-line px-4 py-2 text-sm" href="#data-methods">
               Explore data and methods

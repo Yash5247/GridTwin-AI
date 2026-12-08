@@ -22,6 +22,8 @@ app/                      command, causal lab, simulator, optimizer, evaluation,
 5. Simulation — mechanism edits, not dashboard rescaling. Load is sustained. Cooling and maintenance are one-shot and then persist through the dynamics.
 6. Optimization — discrete grid. Infeasible requests are reported with the best plan that respects the budget.
 7. Explanation — template text filled with the numbers just computed.
+8. Incident screen — `lib/causal/window-screen.ts` refits a single-asset lagged partial correlation on the latest 168 visible TX-07 hours. It does not select the optimizer plan. The offline weekly replay in `artifacts/discovery-replay.json` stays available for comparison.
+9. Policy holdout — `python -m ai.policy_holdout` freezes a plan on planning draws and scores it on disjoint evaluation draws. The result is `artifacts/policy-holdout.json`, separate from `artifacts/evaluation.json`.
 
 ## Identification assumptions
 

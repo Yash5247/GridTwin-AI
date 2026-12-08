@@ -1,33 +1,36 @@
 # GridTwin AI
 
-From predicting failures to preventing them.
+**Which sensor looks suspicious, and what happens if the operator acts on it?** TX-07 is an overheating synthetic transformer. Voltage moves with failure in the historical record. Clamping that reading is not the same thing as reducing load. The operator also has a budget, a risk target, and a crew that cannot arrive for six hours.
 
-Challenge **SNH-AI-01 · CausalTwin**. GridTwin is a working causal digital twin for an overheating transformer. A predictive score says a failure window is likely. The twin tests what happens if load or cooling is changed, then searches for a plan inside a budget.
+[Start the local investigation](http://localhost:3000/demo?unit=TX-07) · [Evaluation page](http://localhost:3000/lab) · [90-second script](DEMO_SCRIPT.md)
 
-The fleet is synthetic. It is generated in this repository. It is not utility SCADA, and it is not a model of a real grid.
+The hosted competition demo at [grid-twin-ai.vercel.app/demo](https://grid-twin-ai.vercel.app/demo) is the `main` branch. It includes the guided demo, simulator, optimizer, and causal lab. It does not include **Test voltage vs load**, the judge-controlled incident, or the fresh-draw policy test. Those require this branch.
 
-Repository: [https://github.com/Yash5247/GridTwin-AI](https://github.com/Yash5247/GridTwin-AI)
+![TX-07 investigation: voltage clamp beside the load reduction](docs/tx07-investigation.png)
 
-## One-minute judge path
+## One measured result
 
-Start the app, open [http://localhost:3000](http://localhost:3000), and follow the screen:
+On fresh 24-hour simulations of the ten fixed assets, a plan chosen on 8 planning draws and then frozen reduced mean structural risk by **3.530 percentage points**. The cooling heuristic, an increase of 0.10, reduced it by **1.031 percentage points**. The paired advantage was **2.499 percentage points**, with a Monte Carlo standard error of **0.065 percentage points**. The optimizer was worse on **0 of 10** assets, and **1 of 10** met its frozen target. Mean costs were 5,831 and 5,600 planning credits. This interval is simulation noise on these ten assets, not a claim about a larger fleet. Regenerate it with `python -m ai.policy_holdout`. It does not replace the published in-sample study, where the same style of optimizer reduced risk by 3.43 percentage points. [Fresh-draw artifact](artifacts/policy-holdout.json) · [Published study](artifacts/evaluation.json)
 
-1. Read **Choose an intervention for an overheating transformer** and the **TX-07 · Peak-demand demo** panel.
-2. Click **Start guided demo**.
-3. Under Inspect, read the latest winding temperature and the 6-hour simulated baseline.
-4. Click **Reduce load**, then **Improve cooling**. Both presets write real model inputs. The dashed line is the baseline. The amber line is the intervention. Both use six hours.
-5. Click **Reset plan**, then **Reduce load** again.
-6. Click **Find a plan within budget**. Read the planning-credit cost, the 6-hour outcome, and the remaining gap if the target is missed. Maintenance stays off for TX-07 because the crew is six hours away.
-7. Click **Why this result?** Read the chain from the computed outputs, then open the causal lab and select voltage fluctuation. That signal can move with failure and still has no modelled intervention effect.
+High voltage fluctuation had an unadjusted **7.96 percentage point** association with a 24-hour failure indicator on the chronological test split (3,120 rows, exposure at or above the training median of 1.18). The structural oracle for a voltage intervention is 0. On the latest TX-07 state, the 6-hour shared-shock test moves the voltage reading and leaves the unrounded 6-hour risk without a measurable change, below 1e-8. A 15% load reduction changes winding temperature and risk.
 
-The exact click sequence is in `DEMO_SCRIPT.md`.
+## Try the two-minute path
+
+1. Click **Start TX-07 investigation**.
+2. Click **Inspect the incident**, then **Test voltage vs load**.
+3. Click **Advance 24 hours**, then **Reset incident**.
+4. Click **Find a plan within budget** for the latest committed hour.
+
+The causal lab still has the offline weekly replay under **Discovered**. That Python fit is separate from the browser screen.
+
+[Demo script](DEMO_SCRIPT.md) · [Official CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/)
 
 ## Run the working model
 
 Node.js 20 or newer. Python is not required to use the app. The committed artifacts already contain the fleet, the logistic model, and the evaluation.
 
 ```bash
-npm install
+npm ci
 npm test
 npm run build
 npm start
@@ -37,9 +40,7 @@ Open [http://localhost:3000](http://localhost:3000). For a development server, u
 
 No API keys. See `.env.example`.
 
-## What each number is
-
-Keep these apart. They are different calculations.
+## Reading the results
 
 | Label on screen | What it is | Where it comes from |
 | --- | --- | --- |
@@ -97,24 +98,23 @@ app/                 guided demo and the six working views
 ```bash
 pip install -r requirements.txt
 python -m ai.run_pipeline
-python -m unittest ai.tests.test_scm
+python -m ai.policy_holdout
+python -m unittest ai.tests.test_scm ai.tests.test_policy_holdout
 npm test
 npm run build
 ```
+
+`python -m ai.policy_holdout` rewrites only `artifacts/policy-holdout.json`. The same configuration reproduces the substantive summary. It does not refit the published benchmark.
 
 The pipeline rewrites `data/`, `artifacts/`, and the public sample CSV. Rebuild the site after that so the app picks up the new JSON.
 
 ## Deploy
 
-Connect this repository to Vercel and use `npm run build`. Do not add a Python service. There is no database and no paid API. A deployment URL is not claimed until that deploy has been opened in a browser.
+Connect this repository to Vercel and use `npm run build`. Do not add a Python service. There is no database and no paid API. The public demo links above open the deployed competition version.
 
 ## Limits
 
 Discovery recall is 0.36, so most structural edges are not recovered. Observational intervals are wide because there are only ten transformers. A short intervention cannot return a badly damaged unit to a near-zero risk. The product shows the missed target and the best plan still inside the budget.
 
-## Do not claim
 
-- A public dataset named AI4. This repository does not record its title, source URL, licence, or any use in training or evaluation.
-- An internship, an employer dataset, or a company validation.
-- That planning credits are a tariff, or that the twin prevented a real outage.
-- That discovery proved the structural graph, or that a language model produced the effects.
+The weekly graph replay is a bounded offline demonstration of graph updates. Run `python -m ai.replay` to refit the ten windows from the committed CSV. The browser reads the saved fits. Incoming CSV uploads support validation and prediction.
