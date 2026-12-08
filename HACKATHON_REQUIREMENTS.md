@@ -29,6 +29,9 @@ The [CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/) asks for a caus
 | 10 | Explainable recommendation | Text from computed outputs | `lib/causal/explain.ts` | Simulator and Optimizer paragraphs |
 | 11 | Functional demonstration dataset | Built-in fleet plus downloadable sample | `artifacts/fleet.json`, `public/demo/` | Use the app with no upload |
 | 12 | Quantitative evaluation | Prediction, discovery, intervention error, policy comparison, latency, coverage | `artifacts/evaluation.json`, Evaluation page | Confirm figures match the artifact |
+| 13 | Suspicious signal versus actionable load | Shared-shock voltage clamp and 15% load reduction on the guided demo | `lib/causal/contrast.ts`, `/demo` | Click Test voltage vs load |
+| 14 | Incident replay without lookahead | 168-hour window, 24-hour advance, structural plan at the visible hour | `lib/causal/incident.ts`, `lib/causal/window-screen.ts` | Advance, then reset |
+| 15 | Out-of-sample policy test | Frozen plans scored on disjoint draws | `ai/policy_holdout.py`, `artifacts/policy-holdout.json`, Evaluation page | `python -m ai.policy_holdout` |
 | 13 | Update discovered relationships over time | Offline replay of ten weekly TX-07 fits. Uploaded CSVs only enter the prediction workflow. | `ai/replay.py`, Causal lab | Select Discovered and compare weeks |
 
 ## Innovation mapping

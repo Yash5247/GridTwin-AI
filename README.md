@@ -1,24 +1,29 @@
 # GridTwin AI
 
-**Which intervention would help an overheating transformer, and how much would it cost?** GridTwin uses a synthetic fleet to compare load reduction, cooling and maintenance under the same simulated disturbances. An operator can inspect the downstream temperature and risk, set a budget, and see when even the best affordable plan misses the target.
+**Which sensor looks suspicious, and what happens if the operator acts on it?** TX-07 is an overheating synthetic transformer. Voltage moves with failure in the historical record. Clamping that reading is not the same thing as reducing load. The operator also has a budget, a risk target, and a crew that cannot arrive for six hours.
 
-[Try the deployed TX-07 demo](https://grid-twin-ai.vercel.app/demo) · [Read the evaluation](EVALUATION.md) · [Explore the architecture](ARCHITECTURE.md)
+[Start the local investigation](http://localhost:3000/demo?unit=TX-07) · [Evaluation page](http://localhost:3000/lab) · [90-second script](DEMO_SCRIPT.md)
 
-![TX-07 six-hour simulation after a 15% load reduction](docs/guided-demo.png)
+The hosted competition demo at [grid-twin-ai.vercel.app/demo](https://grid-twin-ai.vercel.app/demo) is the `main` branch. It includes the guided demo, simulator, optimizer, and causal lab. It does not include **Test voltage vs load**, the judge-controlled incident, or the fresh-draw policy test. Those require this branch.
 
-## What the experiment found
+![TX-07 investigation: voltage clamp beside the load reduction](docs/tx07-investigation.png)
 
-Across ten simulated transformers, the budgeted optimizer reduced mean 24-hour failure risk by **3.43 percentage points**, compared with **0.95 points** for a cooling heuristic. Mean costs were 5,999 and 5,600 planning credits respectively, against an 8,000-credit cap. Only one optimized plan reached the target of a 20% relative reduction. The full comparison includes the no-action baseline and the conditions for each policy. [Study results](artifacts/evaluation.json)
+## One measured result
 
-One sensor explains why the simulator matters. High voltage fluctuation was associated with a **7.96-point** increase in risk in the observational comparison. In the generating equations, grid stress influences both voltage and load. Clamping voltage alone therefore produced **zero** change in simulated failure risk. The parity and intervention tests let a reviewer check that distinction in code. [Structural tests](tests/step.test.ts)
+On fresh 24-hour simulations of the ten fixed assets, a plan chosen on 8 planning draws and then frozen reduced mean structural risk by **3.530 percentage points**. The cooling heuristic, an increase of 0.10, reduced it by **1.031 percentage points**. The paired advantage was **2.499 percentage points**, with a Monte Carlo standard error of **0.065 percentage points**. The optimizer was worse on **0 of 10** assets, and **1 of 10** met its frozen target. Mean costs were 5,831 and 5,600 planning credits. This interval is simulation noise on these ten assets, not a claim about a larger fleet. Regenerate it with `python -m ai.policy_holdout`. It does not replace the published in-sample study, where the same style of optimizer reduced risk by 3.43 percentage points. [Fresh-draw artifact](artifacts/policy-holdout.json) · [Published study](artifacts/evaluation.json)
 
-## Try it in one minute
+High voltage fluctuation had an unadjusted **7.96 percentage point** association with a 24-hour failure indicator on the chronological test split (3,120 rows, exposure at or above the training median of 1.18). The structural oracle for a voltage intervention is 0. On the latest TX-07 state, the 6-hour shared-shock test moves the voltage reading and leaves the unrounded 6-hour risk without a measurable change, below 1e-8. A 15% load reduction changes winding temperature and risk.
 
-1. Open the **TX-07 guided demo**. Compare **Reduce load** and **Improve cooling**. Watch the six-hour risk and winding temperature change under shared disturbances.
-2. Choose **Find a plan within budget**, then **Why this result?**. Check the recommended action, cost and remaining gap. Maintenance is unavailable during this six-hour crew delay.
-3. In the **Causal lab**, select voltage fluctuation to inspect its structural relationships. In this portfolio version, **Discovered → Discovery window** also lets you replay ten weekly fits for TX-07. Each uses only that week's observations. The full-fleet benchmark is reported separately.
+## Try the two-minute path
 
-[Guided demo](https://grid-twin-ai.vercel.app/demo) · [Demo script](DEMO_SCRIPT.md) · [Official CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/)
+1. Click **Start TX-07 investigation**.
+2. Click **Inspect the incident**, then **Test voltage vs load**.
+3. Click **Advance 24 hours**, then **Reset incident**.
+4. Click **Find a plan within budget** for the latest committed hour.
+
+The causal lab still has the offline weekly replay under **Discovered**. That Python fit is separate from the browser screen.
+
+[Demo script](DEMO_SCRIPT.md) · [Official CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/)
 
 ## Run the working model
 
@@ -93,10 +98,13 @@ app/                 guided demo and the six working views
 ```bash
 pip install -r requirements.txt
 python -m ai.run_pipeline
-python -m unittest ai.tests.test_scm
+python -m ai.policy_holdout
+python -m unittest ai.tests.test_scm ai.tests.test_policy_holdout
 npm test
 npm run build
 ```
+
+`python -m ai.policy_holdout` rewrites only `artifacts/policy-holdout.json`. The same configuration reproduces the substantive summary. It does not refit the published benchmark.
 
 The pipeline rewrites `data/`, `artifacts/`, and the public sample CSV. Rebuild the site after that so the app picks up the new JSON.
 

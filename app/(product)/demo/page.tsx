@@ -13,6 +13,8 @@ import { unitStatic } from "@/lib/fleet";
 import { formatCredits, formatPercent, formatPoints, formatTimestamp } from "@/lib/format";
 import { scoreFailure } from "@/lib/prediction/score";
 import { maintenanceDelayed, SHIFT } from "@/lib/shift";
+import { VoltageContrast } from "@/components/demo/voltage-contrast";
+import { IncidentPanel } from "@/components/demo/incident-panel";
 
 const HORIZON = 6;
 
@@ -128,8 +130,11 @@ export default function GuidedDemoPage() {
           <Reading label="Predictive score" value={formatPercent(predictive)} note="Separate model, 24-hour failure window" />
           <Reading label="Last-hour structural" value={formatPercent(selected.state.failure_probability)} note="Risk equation at the latest hour" />
         </dl>
-        <p className="mt-3 text-sm text-muted">The {HORIZON}-hour number is the modelled chance of at least one structural failure over that horizon. It is not the predictive score.</p>
+        <p className="mt-3 text-sm text-muted">The {HORIZON}-hour number is the modelled chance of at least one structural failure over that horizon. It is not the predictive score. This panel is the latest committed hour, not the incident cursor below.</p>
       </section>
+
+      <IncidentPanel />
+      <VoltageContrast initial={selected.state as TwinState} unit={unitStatic(selected)} startHour={selected.hourIndex + 1} unitId={selected.id} />
 
       <section className="mt-4" aria-labelledby="compare-heading">
         <h2 id="compare-heading" className="text-lg">Compare</h2>
@@ -172,7 +177,7 @@ export default function GuidedDemoPage() {
       )}
 
       <section className="mt-4" aria-labelledby="decide-heading">
-        <h2 id="decide-heading" className="text-lg">Decide</h2>
+        <h2 id="decide-heading" className="text-lg">Decide on the latest hour</h2>
         <button type="button" className="choice mt-2" onClick={() => { setDecided(true); setWhy(false); }}>
           Find a plan within budget
         </button>
