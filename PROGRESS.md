@@ -31,5 +31,9 @@
 
 ## Not done
 
-- Vercel deployment URL, which needs the participant’s authenticated account and a browser check of the live site
-- Recorded demonstration video
+- Submission receipt and public sharing of the final deck and video
+
+## Portfolio branch
+
+- Added a TX-07 weekly discovery replay in the Causal lab, generated with lagged partial correlation on disjoint 168-hour windows.
+- Linked the hosted competition demo and its measured policy comparison from the README.

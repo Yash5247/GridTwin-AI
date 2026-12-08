@@ -5,6 +5,7 @@ import { Background, Controls, ReactFlow, type Edge, type Node } from "@xyflow/r
 import "@xyflow/react/dist/style.css";
 import { useFleet } from "@/components/shell/fleet-context";
 import { ABSENT_EDGES, GRAPH_NODES, STRUCTURAL_EDGES, nodeById } from "@/lib/causal/graph";
+import replay from "@/artifacts/discovery-replay.json";
 import { evaluation } from "@/lib/fleet";
 import { formatPercent } from "@/lib/format";
 
@@ -30,7 +31,10 @@ export default function CausalPage() {
   const { selected } = useFleet();
   const [mode, setMode] = useState<Mode>("structural");
   const [selectedNode, setSelectedNode] = useState("failure_probability");
-  const graph = useMemo(() => buildGraph(mode, selected.state as Record<string, number>, selected.ageYears), [mode, selected]);
+  const [windowIndex, setWindowIndex] = useState(-1);
+  const snapshot = mode === "discovered" ? replay[windowIndex] : undefined;
+  const discoveryEdges = snapshot?.edges ?? evaluation.discovery.edges;
+  const graph = useMemo(() => buildGraph(mode, selected.state as Record<string, number>, selected.ageYears, discoveryEdges, Boolean(snapshot)), [mode, selected, discoveryEdges, snapshot]);
   const focus = nodeById(selectedNode);
 
   return (
@@ -51,6 +55,16 @@ export default function CausalPage() {
       <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
         The structural graph is the assignment that generates the fleet. Discovery is a separate lagged partial-correlation search and a linear NOTEARS comparison. {evaluation.discovery.selectedMethod} was selected by cross-transformer stability, not by its ground-truth score. Undirected edges were left unoriented. Self-loops are listed rather than drawn.
       </p>
+      {mode === "discovered" && (
+        <div className="panel mt-4 p-4">
+          <label htmlFor="discovery-window" className="kicker">Discovery window</label>
+          <select id="discovery-window" className="ml-3 rounded bg-slate-900 p-2" value={windowIndex} onChange={(event) => setWindowIndex(Number(event.target.value))}>
+            <option value={-1}>Full fleet study</option>
+            {replay.map((week, index) => <option key={week.lastHour} value={index}>TX-07 · Week {index + 1}</option>)}
+          </select>
+          {snapshot && <p aria-live="polite" className="mt-2 text-sm text-muted">Hours {snapshot.lastHour - 167}–{snapshot.lastHour} · Cross-variable links: {snapshot.edges.filter(edge => edge.source !== edge.target).length}. Each weekly fit uses only those 168 hourly records. Changes reflect sampling variation as well as changing conditions.</p>}
+        </div>
+      )}
       <div className="mt-5 grid gap-4 xl:grid-cols-[1fr_300px]">
         <div className="panel h-[680px] overflow-hidden">
           <ReactFlow
@@ -70,8 +84,8 @@ export default function CausalPage() {
           <p className="kicker">Selected node</p>
           <h2 className="mt-2 text-xl">{focus?.label ?? selectedNode}</h2>
           <p className="text-sm capitalize text-muted">{focus?.kind}</p>
-          <p className="mono mt-4 text-2xl">{stateValue[selectedNode]?.(selected.state as Record<string, number>, selected.ageYears) ?? "—"}</p>
-          <p className="mt-1 text-xs text-muted">Value at the last hour of {selected.name}.</p>
+          {!snapshot && <><p className="mono mt-4 text-2xl">{stateValue[selectedNode]?.(selected.state as Record<string, number>, selected.ageYears) ?? "—"}</p>
+          <p className="mt-1 text-xs text-muted">Value at the last hour of {selected.name}.</p></>}
           <div className="mt-4 text-sm leading-6 text-muted">
             <p>Incoming structural parents: {parents(selectedNode).join(", ") || "none"}.</p>
             <p className="mt-2">Persistence: {STRUCTURAL_EDGES.some((edge) => edge.source === selectedNode && edge.target === selectedNode) ? "depends on its own previous hour" : "no self-lag in the structural model"}.</p>
@@ -111,7 +125,7 @@ export default function CausalPage() {
         </div>
         <div className="panel p-4 text-sm leading-6 text-muted">
           <p className="kicker">Discovery score</p>
-          <p className="mt-3 text-white">Selected method {evaluation.discovery.selectedMethod}. Skeleton F1 {evaluation.summary.discoveryF1.toFixed(2)}, precision {evaluation.summary.discoveryPrecision.toFixed(2)}, recall {evaluation.summary.discoveryRecall.toFixed(2)}, SHD {evaluation.summary.discoveryShd}.</p>
+          <p className="mt-3 text-white">Full fleet study · {evaluation.discovery.selectedMethod}. Skeleton F1 {evaluation.summary.discoveryF1.toFixed(2)}, precision {evaluation.summary.discoveryPrecision.toFixed(2)}, recall {evaluation.summary.discoveryRecall.toFixed(2)}, SHD {evaluation.summary.discoveryShd}.</p>
           <p className="mt-3">Absent by construction: {ABSENT_EDGES.map(([source, target]) => `${labelOf(source)} → ${labelOf(target)}`).join("; ")}.</p>
           <p className="mt-3">Age is read from the asset registry. It is not discovered from demeaned SCADA series.</p>
         </div>
@@ -133,11 +147,11 @@ function pct(value: number | null) {
   return formatPercent(value);
 }
 
-function buildGraph(mode: Mode, state: Record<string, number>, age: number) {
+function buildGraph(mode: Mode, state: Record<string, number>, age: number, discoveryEdges: typeof replay[number]["edges"], hideReadings: boolean) {
   const nodes: Node[] = GRAPH_NODES.map((node) => ({
     id: node.id,
     position: { x: node.x, y: node.y },
-    data: { label: `${node.label}\n${stateValue[node.id]?.(state, age) ?? ""}` },
+    data: { label: hideReadings ? node.label : `${node.label}\n${stateValue[node.id]?.(state, age) ?? ""}` },
     style: {
       width: 180,
       padding: 10,
@@ -150,7 +164,7 @@ function buildGraph(mode: Mode, state: Record<string, number>, age: number) {
     },
   }));
   const structural = STRUCTURAL_EDGES.filter((edge) => edge.source !== edge.target);
-  const discovered = evaluation.discovery.edges.filter((edge) => edge.source !== edge.target);
+  const discovered = discoveryEdges.filter((edge) => edge.source !== edge.target);
   const key = (source: string, target: string) => [source, target].sort().join("|");
   const structuralKeys = new Set(structural.map((edge) => key(edge.source, edge.target)));
   const discoveredKeys = new Set(discovered.map((edge) => key(edge.source, edge.target)));

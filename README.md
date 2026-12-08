@@ -1,33 +1,31 @@
 # GridTwin AI
 
-From predicting failures to preventing them.
+**Which intervention would help an overheating transformer, and how much would it cost?** GridTwin uses a synthetic fleet to compare load reduction, cooling and maintenance under the same simulated disturbances. An operator can inspect the downstream temperature and risk, set a budget, and see when even the best affordable plan misses the target.
 
-Challenge **SNH-AI-01 · CausalTwin**. GridTwin is a working causal digital twin for an overheating transformer. A predictive score says a failure window is likely. The twin tests what happens if load or cooling is changed, then searches for a plan inside a budget.
+[Try the deployed TX-07 demo](https://grid-twin-ai.vercel.app/demo) · [Read the evaluation](EVALUATION.md) · [Explore the architecture](ARCHITECTURE.md)
 
-The fleet is synthetic. It is generated in this repository. It is not utility SCADA, and it is not a model of a real grid.
+![TX-07 six-hour simulation after a 15% load reduction](docs/guided-demo.png)
 
-Repository: [https://github.com/Yash5247/GridTwin-AI](https://github.com/Yash5247/GridTwin-AI)
+## What the experiment found
 
-## One-minute judge path
+Across ten simulated transformers, the budgeted optimizer reduced mean 24-hour failure risk by **3.43 percentage points**, compared with **0.95 points** for a cooling heuristic. Mean costs were 5,999 and 5,600 planning credits respectively, against an 8,000-credit cap. Only one optimized plan reached the target of a 20% relative reduction. The full comparison includes the no-action baseline and the conditions for each policy. [Study results](artifacts/evaluation.json)
 
-Start the app, open [http://localhost:3000](http://localhost:3000), and follow the screen:
+One sensor explains why the simulator matters. High voltage fluctuation was associated with a **7.96-point** increase in risk in the observational comparison. In the generating equations, grid stress influences both voltage and load. Clamping voltage alone therefore produced **zero** change in simulated failure risk. The parity and intervention tests let a reviewer check that distinction in code. [Structural tests](tests/step.test.ts)
 
-1. Read **Choose an intervention for an overheating transformer** and the **TX-07 · Peak-demand demo** panel.
-2. Click **Start guided demo**.
-3. Under Inspect, read the latest winding temperature and the 6-hour simulated baseline.
-4. Click **Reduce load**, then **Improve cooling**. Both presets write real model inputs. The dashed line is the baseline. The amber line is the intervention. Both use six hours.
-5. Click **Reset plan**, then **Reduce load** again.
-6. Click **Find a plan within budget**. Read the planning-credit cost, the 6-hour outcome, and the remaining gap if the target is missed. Maintenance stays off for TX-07 because the crew is six hours away.
-7. Click **Why this result?** Read the chain from the computed outputs, then open the causal lab and select voltage fluctuation. That signal can move with failure and still has no modelled intervention effect.
+## Try it in one minute
 
-The exact click sequence is in `DEMO_SCRIPT.md`.
+1. Open the **TX-07 guided demo**. Compare **Reduce load** and **Improve cooling**. Watch the six-hour risk and winding temperature change under shared disturbances.
+2. Choose **Find a plan within budget**, then **Why this result?**. Check the recommended action, cost and remaining gap. Maintenance is unavailable during this six-hour crew delay.
+3. In the **Causal lab**, select voltage fluctuation to inspect its structural relationships. In this portfolio version, **Discovered → Discovery window** also lets you replay ten weekly fits for TX-07. Each uses only that week's observations. The full-fleet benchmark is reported separately.
+
+[Guided demo](https://grid-twin-ai.vercel.app/demo) · [Demo script](DEMO_SCRIPT.md) · [Official CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/)
 
 ## Run the working model
 
 Node.js 20 or newer. Python is not required to use the app. The committed artifacts already contain the fleet, the logistic model, and the evaluation.
 
 ```bash
-npm install
+npm ci
 npm test
 npm run build
 npm start
@@ -37,9 +35,7 @@ Open [http://localhost:3000](http://localhost:3000). For a development server, u
 
 No API keys. See `.env.example`.
 
-## What each number is
-
-Keep these apart. They are different calculations.
+## Reading the results
 
 | Label on screen | What it is | Where it comes from |
 | --- | --- | --- |
@@ -106,15 +102,11 @@ The pipeline rewrites `data/`, `artifacts/`, and the public sample CSV. Rebuild 
 
 ## Deploy
 
-Connect this repository to Vercel and use `npm run build`. Do not add a Python service. There is no database and no paid API. A deployment URL is not claimed until that deploy has been opened in a browser.
+Connect this repository to Vercel and use `npm run build`. Do not add a Python service. There is no database and no paid API. The public demo links above open the deployed competition version.
 
 ## Limits
 
 Discovery recall is 0.36, so most structural edges are not recovered. Observational intervals are wide because there are only ten transformers. A short intervention cannot return a badly damaged unit to a near-zero risk. The product shows the missed target and the best plan still inside the budget.
 
-## Do not claim
 
-- A public dataset named AI4. This repository does not record its title, source URL, licence, or any use in training or evaluation.
-- An internship, an employer dataset, or a company validation.
-- That planning credits are a tariff, or that the twin prevented a real outage.
-- That discovery proved the structural graph, or that a language model produced the effects.
+The weekly graph replay is a bounded offline demonstration of graph updates. Run `python -m ai.replay` to refit the ten windows from the committed CSV. The browser reads the saved fits. Incoming CSV uploads support validation and prediction.

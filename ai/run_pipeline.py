@@ -9,6 +9,7 @@ from ai.discover import discover
 from ai.evaluate import build_evaluation, parity_artifact
 from ai.generate import build_frame, fleet_payload, write_datasets
 from ai.infer import infer
+from ai.replay import write_replay
 from ai.train import train_models
 
 
@@ -36,6 +37,7 @@ def main() -> None:
         )
 
     print("Discovering causal structure...", flush=True)
+    write_replay(frame, spec)
     discovery = discover(frame, spec)
     print(
         f"  selected={discovery['selectedMethod']} stability={discovery['stability']}",

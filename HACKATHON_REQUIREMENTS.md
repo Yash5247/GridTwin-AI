@@ -1,6 +1,6 @@
 # Hackathon requirements
 
-Working rubric from the supplied judging figure, not a second official rulebook:
+Weights from the [official judging rules](https://snh.hiringspectov.com/rules/).
 
 | Priority | Weight |
 | --- | --- |
@@ -11,7 +11,7 @@ Working rubric from the supplied judging figure, not a second official rulebook:
 | Scalability and feasibility | 10% |
 | Presentation and demo | 10% |
 
-If an official challenge PDF arrives, replace this table with its wording and keep the matrix below.
+The [CausalTwin brief](https://snh.hiringspectov.com/tracks/ai/) asks for a causal representation that updates as observations arrive.
 
 ## Traceability
 
@@ -29,6 +29,7 @@ If an official challenge PDF arrives, replace this table with its wording and ke
 | 10 | Explainable recommendation | Text from computed outputs | `lib/causal/explain.ts` | Simulator and Optimizer paragraphs |
 | 11 | Functional demonstration dataset | Built-in fleet plus downloadable sample | `artifacts/fleet.json`, `public/demo/` | Use the app with no upload |
 | 12 | Quantitative evaluation | Prediction, discovery, intervention error, policy comparison, latency, coverage | `artifacts/evaluation.json`, Evaluation page | Confirm figures match the artifact |
+| 13 | Update discovered relationships over time | Offline replay of ten weekly TX-07 fits. Uploaded CSVs only enter the prediction workflow. | `ai/replay.py`, Causal lab | Select Discovered and compare weeks |
 
 ## Innovation mapping
 

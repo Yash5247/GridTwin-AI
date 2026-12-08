@@ -1,0 +1,586 @@
+[
+  {
+    "lastHour": 167,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "cooling_efficiency",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "oil_moisture_ppm",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 2,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 335,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "winding_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 503,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "winding_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "insulation_health",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 671,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "load_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "cooling_efficiency",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "oil_moisture_ppm",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 839,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "insulation_health",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 1007,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "insulation_health",
+        "target": "oil_moisture_ppm",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "insulation_health",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "overload_event",
+        "target": "overload_event",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 1175,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "insulation_health",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 1343,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "cooling_efficiency",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "oil_moisture_ppm",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 1511,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "load_pct",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "load_pct",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "insulation_health",
+        "target": "oil_moisture_ppm",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "insulation_health",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      }
+    ]
+  },
+  {
+    "lastHour": 1679,
+    "edges": [
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "ambient_temp_c",
+        "target": "ambient_temp_c",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "grid_stress",
+        "target": "load_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "grid_stress",
+        "target": "voltage_fluctuation_pct",
+        "lag": 0,
+        "directed": false
+      },
+      {
+        "source": "cooling_efficiency",
+        "target": "cooling_efficiency",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "oil_moisture_ppm",
+        "target": "oil_moisture_ppm",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "load_pct",
+        "target": "winding_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "oil_temp_c",
+        "target": "oil_temp_c",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 1,
+        "directed": true
+      },
+      {
+        "source": "insulation_health",
+        "target": "insulation_health",
+        "lag": 2,
+        "directed": true
+      },
+      {
+        "source": "overload_event",
+        "target": "failure_probability",
+        "lag": 0,
+        "directed": true
+      },
+      {
+        "source": "failure_probability",
+        "target": "failure_probability",
+        "lag": 1,
+        "directed": true
+      }
+    ]
+  }
+]

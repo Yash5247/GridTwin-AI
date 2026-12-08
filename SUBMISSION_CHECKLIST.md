@@ -10,7 +10,7 @@
 - [x] Optimizer can return a plan and can return infeasible
 - [x] Uncertainty and limitations are visible
 - [x] Production build verified locally
-- [ ] Deployed URL verified
+- [x] Public demo opened in a browser and the Reduce load control responded
 
 ## Evidence
 
@@ -25,9 +25,11 @@
 - [x] README with the one-minute path, setup, and Vercel notes
 - [x] Demo script, not a claim that a video exists
 - [x] GitHub repository URL: https://github.com/Yash5247/GridTwin-AI
-- [ ] Vercel deployment URL
-- [ ] Demo video file, recorded from `DEMO_SCRIPT.md`
-- [ ] Confirm the official challenge wording if a PDF is released
+- [x] [Deployed demo](https://grid-twin-ai.vercel.app/demo)
+- [ ] Verify the submitted video link opens signed out and plays within the five-minute limit
+- [ ] Verify the submitted Drive presentation opens for anyone with the link
+- [ ] Confirm portal receipt
+- [x] [Official challenge wording](https://snh.hiringspectov.com/tracks/ai/) checked
 
 ## Do not claim
 
